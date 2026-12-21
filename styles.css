@@ -260,6 +260,8 @@ main, footer, header { position: relative; z-index: 1; }
 .footer__links a { transition: color .15s; }
 .footer__links a:hover { color: var(--text-primary); }
 
+.card__short { display: none; }
+
 /* ---------- Mobile ---------- */
 @media (max-width: 960px) {
   .card { flex-direction: column; padding: 24px; gap: 28px; }
@@ -278,6 +280,17 @@ main, footer, header { position: relative; z-index: 1; }
   .hero__lead br { display: none; }
   .pill { font-size: 13px; }
   .card { border-radius: 24px; }
+  /* phone: picture on top, one short line instead of description, meta and impact */
+  .card { padding: 0; gap: 0; }
+  .card__visual { order: -1; min-height: 0; border: 0; border-radius: 0; }
+  .card__visual--grey { min-height: 150px; border-bottom: 1px solid var(--border); }
+  .card__content { padding: 18px 18px 20px; }
+  .card__content > .eyebrow { margin-bottom: 8px; }
+  .card__title { font-size: 26px; line-height: 1.15; margin-bottom: 8px; }
+  .card__desc, .meta, .impact { display: none; }
+  .card__short { display: block; color: var(--text-secondary); font-size: 15px; line-height: 1.5; }
+  .card__short b { color: var(--text-primary); font-weight: 500; }
+  .card .cta { margin-top: 16px; }
   .footer__title { font-size: 30px; }
   .buttons { flex-wrap: wrap; }
   .about { margin-top: 72px; padding-top: 64px; }
