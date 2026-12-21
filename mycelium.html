@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mycelium Wallet — Case study · Anya Budzinskaya</title>
+<meta name="description" content="How I redesigned the home screen, exchange flow and design system of Mycelium, a non-custodial crypto wallet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="case/case.css">
+</head>
+<body class="case-page">
+<header class="header" id="top">
+  <div class="container header__row">
+    <a href="index.html" class="logo" data-anim>Anya Budzinskaya</a>
+    <nav class="nav" data-anim aria-label="Main">
+      <span class="nav__indicator" aria-hidden="true"></span>
+      <a href="index.html#work" class="nav__item is-active">Work</a>
+      <a href="index.html#about" class="nav__item">About</a>
+      <a href="#" class="nav__item">Illustration ↗</a>
+      <a href="#contact" class="nav__item">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="case-hero">
+    <a href="index.html#work" class="back" data-anim>← All work</a>
+    <p class="eyebrow" data-anim>Case study — The Covert · 2022</p>
+    <h1 class="case-title" data-split>Mycelium Wallet</h1>
+    <p class="case-lead hero__lead" data-anim>Mycelium is a non-custodial crypto wallet for experienced users who juggle many accounts across Bitcoin, Ethereum and hardware wallets. At The Covert, <span class="hl">I redesigned its home screen, exchange flow and design system to make a complex wallet clear.</span> <span class="strong">Four years later, the live app on the App Store still works this way.</span></p>
+    <dl class="facts" data-anim style="--d:380ms">
+      <div><dt>Role</dt><dd>Product designer</dd></div>
+      <div><dt>Timeline</dt><dd>3 months MVP</dd></div>
+      <div><dt>Scope</dt><dd>UX/UI Design</dd></div>
+      <div><dt>Link</dt><dd><a class="accent" href="#">App Store ↗</a></dd></div>
+    </dl>
+  </section>
+
+  <div class="stage reveal" aria-label="Screens of the Mycelium Wallet app"></div>
+
+  <section class="case-section reveal">
+    <div class="row">
+      <h2 class="section-label">Problem</h2>
+      <div class="row__body steps">
+        <div class="step"><span class="step__num">01</span><div><h3>No overview of your money.</h3><p>To see a balance, users had to open the Accounts tab, pick one account, then switch to the Balance tab, one account at a time. There was no total across accounts. Main wallets, hardware wallets and imported keys sat in one long list, with balances in mBTC instead of dollars.</p></div></div>
+        <div class="step"><span class="step__num">02</span><div><h3>Exchange felt risky and hidden</h3><p>Swapping coins was a secondary button on the Balance screen, and it only worked in one direction, into BTC. Users picked currency and account in a confusing horizontal selector, typed the amount on a separate keypad screen, and saw a red warning that the final rate might change.</p></div></div>
+        <div class="step"><span class="step__num">03</span><div><h3>Too technical and inconsistent</h3><p>The interface spoke in developer terms and raw addresses on every row. Each screen looked different, navigation was split between top tabs and small header icons, and the transaction list showed only dates and amounts, with no context. The goal was <span class="strong">to make a complex wallet feel clear and calm, without taking away any of the control its users were used to.</span></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal">
+    <div class="ba__head">
+      <h2 class="section-label">Before &amp; after</h2>
+      <div class="tabs" role="tablist">
+        <span class="tabs__indicator" aria-hidden="true"></span>
+        <button class="tab is-active" role="tab" aria-selected="true" data-panel="p-accounts">Accounts</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-exchange">Exchange</button>
+      </div>
+    </div>
+    <div class="panels">
+    <div class="panel compare is-active" id="p-accounts">
+      <figure><img src="case/img/ba-old.webp" alt="Old design: one long list of accounts"><figcaption>One long list, balances in mBTC, no total</figcaption></figure>
+      <figure><img src="case/img/ba-2022.webp" alt="My design, 2022: accounts grouped by network"><figcaption>Accounts grouped by network, total balance on top</figcaption></figure>
+      <figure><img src="case/img/ba-2026.webp" alt="Current app design, 2026"><figcaption>The same grouped structure, still in use</figcaption></figure>
+    </div>
+    <div class="panel compare" id="p-exchange">
+      <figure><img src="case/img/ba-ex-old.webp" alt="Old design: exchange only into BTC"><figcaption>Exchange only into BTC, with a warning that the rate may change</figcaption></figure>
+      <figure><img src="case/img/ba-ex-2022.webp" alt="My design, 2022: exchange with a fixed rate and slide to confirm"><figcaption>Any coin to any coin, fixed rate, visible fees, slide to confirm</figcaption></figure>
+      <figure><img src="case/img/ba-ex-2026.webp" alt="Current app design, 2026: exchange as its own tab"><figcaption>Exchange still has its own tab, with the same spend and receive structure</figcaption></figure>
+    </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2 class="section-label reveal" style="margin-bottom:40px">Design process</h2>
+    <div class="process">
+      <div class="reveal">
+        <div class="process__text"><h3>Auditing the current app</h3><p>I started by going through every screen of the existing app and writing down where people would get stuck. Three problems kept coming up: there was no overview of your money, swapping coins was hard to find and felt risky, and the interface spoke in developer terms.</p></div>
+        <img src="case/img/audit.webp" alt="Screens of the old app with handwritten notes on where people got stuck" loading="lazy">
+      </div>
+      <div class="reveal">
+        <div class="process__text"><h3>Reviewing competitors</h3><p>Next, I looked at how other crypto wallets handle the same jobs: showing many accounts at once, backing up keys, and exchanging coins. I noted what felt clear and what added friction, and used that as a reference point.</p></div>
+        <img src="case/img/competitors.webp" alt="Screens of other crypto wallets with notes" loading="lazy">
+      </div>
+      <div class="reveal">
+        <div class="process__text"><h3>Wireframes and flows</h3><p>Before any visual design, I mapped the main flows (adding an account, backing up a seed, making an exchange) and wireframed the screens in grayscale. This let us agree on structure with the team before spending time on details.</p></div>
+        <div class="stack">
+          <img src="case/img/wireframes.webp" alt="A grayscale wireframe next to the final design" loading="lazy">
+          <img src="case/img/flows.webp" alt="Map of the main flows" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2 class="section-label reveal">Key decisions that shaped the app</h2>
+    <div class="decisions">
+      <article class="decision reveal"><span class="decision__num">1</span><h3>All accounts in one view</h3><p>One home screen for every account. Grouped by network, with a total balance in dollars on top.</p></article>
+      <article class="decision reveal" style="--d:80ms"><span class="decision__num">2</span><h3>Exchange as a main action</h3><p>Swapping coins got its own tab. Fixed rate, visible fees and a slide to confirm, so no swap happens by accident.</p></article>
+      <article class="decision reveal" style="--d:160ms"><span class="decision__num">3</span><h3>Plain language, one system</h3><p>Developer terms like became words people understand. One design system replaced screens that all looked different.</p></article>
+    </div>
+  </section>
+
+  <section class="case-section reveal">
+    <div class="row">
+      <h2 class="section-label">Impact</h2>
+      <div class="row__body results">
+        <div><p class="result__num">4+ years</p><p class="result__label">My structure still live in the app</p></div>
+        <div><p class="result__num">4.9</p><p class="result__label">Current App Store rating</p></div>
+        <div><p class="result__num">500K+</p><p class="result__label">Downloads on Google Play</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer container" id="contact">
+  <div class="footer__cta">
+    <p class="footer__title" aria-label="Let’s create something great together."><span class="footer__line" aria-hidden="true">Let’s <span class="swap"><span class="swap__word">create</span></span> something<br>great together.</span></p>
+    <div class="buttons reveal">
+      <div class="btn btn--primary email">
+        <a href="mailto:work@helloanya.com" class="email__link">work@helloanya.com</a>
+        <span class="email__sep" aria-hidden="true"></span>
+        <button type="button" class="copy" data-copy="work@helloanya.com" aria-label="Copy email">
+          <svg class="copy__icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>
+          <svg class="copy__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>
+          <span class="copy__tip" role="status">Copied</span>
+        </button>
+      </div>
+      <a href="Anya-Budzinskaya-Product-Designer.pdf" target="_blank" rel="noopener" class="btn btn--secondary">About &amp; CV</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Anya Budzinskaya</span>
+    <div class="footer__links">
+      <a href="https://www.linkedin.com/in/anya-budzinskaya-171315138" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.behance.net/anyabudzinskaya1" target="_blank" rel="noopener">Behance</a>
+      <a href="#">Illustration ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="case/case.js"></script>
+</body>
+</html>

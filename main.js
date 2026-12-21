@@ -1,0 +1,132 @@
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Split the big heading into words so each one can rise in turn
+  document.querySelectorAll('[data-split]').forEach((el) => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words
+      .map((w, i) => `<span class="word"><span style="--i:${i}">${w}</span></span>`)
+      .join(' ');
+  });
+
+  // 2. Stagger the load-in elements (header, pill, lead text)
+  const order = ['.logo', '.nav', '.pill', '.hero__lead'];
+  const delays = [0, 58, 72, 302];
+  order.forEach((sel, i) => {
+    const el = document.querySelector(sel);
+    if (el) el.style.setProperty('--d', delays[i] + 'ms');
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-loaded')));
+
+  // 3. Reveal blocks as they scroll into view
+  const reveals = document.querySelectorAll('.reveal');
+  // small stagger for siblings that appear together
+  document.querySelectorAll('.about__copy, .footer__cta').forEach((group) => {
+    group.querySelectorAll(':scope > .reveal').forEach((el, i) => el.style.setProperty('--d', i * 65 + 'ms'));
+  });
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  // 3b. Footer heading: rises out of a mask, then the verb rolls through words
+  const title = document.querySelector('.footer__title');
+  const swap = title && title.querySelector('.swap');
+  if (title && swap) {
+    const words = ['create', 'design', 'build', 'make'];
+    let idx = 0, timer = 0;
+    const measure = (w) => {
+      const m = document.createElement('span');
+      m.textContent = w; m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+      swap.parentNode.appendChild(m); const width = m.getBoundingClientRect().width; m.remove();
+      return width;
+    };
+    swap.style.width = measure(words[0]) + 'px';
+    const next = () => {
+      idx = (idx + 1) % words.length;
+      const cur = swap.querySelector('.swap__word:not(.is-out)');
+      const nw = document.createElement('span');
+      nw.className = 'swap__word is-next'; nw.textContent = words[idx];
+      swap.appendChild(nw);
+      swap.style.width = measure(words[idx]) + 'px';
+      nw.getBoundingClientRect();
+      cur.classList.add('is-out'); nw.style.transform = 'translateY(0)';
+      setTimeout(() => { cur.remove(); nw.classList.remove('is-next'); nw.style.transform = ''; }, 750);
+    };
+    const start = () => { if (!reduce && !timer) timer = setInterval(next, 2000); };
+    if (reduce || !('IntersectionObserver' in window)) { title.classList.add('is-visible'); }
+    else {
+      new IntersectionObserver((entries, obs) => {
+        if (entries[0].isIntersecting) { title.classList.add('is-visible'); setTimeout(start, 1200); obs.disconnect(); }
+      }, { threshold: 0.4 }).observe(title);
+    }
+    window.addEventListener('resize', () => { swap.style.width = measure(words[idx]) + 'px'; });
+  }
+
+  // 3c. Copy email button
+  document.querySelectorAll('.copy').forEach((btn) => {
+    let t = 0;
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      btn.classList.add('is-copied'); clearTimeout(t);
+      t = setTimeout(() => btn.classList.remove('is-copied'), 1800);
+    });
+  });
+
+  // 3d. Whole project card opens its case study; links inside keep their own targets
+  document.querySelectorAll('.card--link').forEach((card) => {
+    const cta = card.querySelector('.cta');
+    if (!cta) return;
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      if (window.getSelection().toString()) return; // let people select text
+      if (e.metaKey || e.ctrlKey) window.open(cta.href, '_blank'); else window.location.href = cta.href;
+    });
+  });
+
+  // 4. Header gets a frosted background after scrolling
+  const header = document.querySelector('.header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // 5. Nav: a pill that glides to the hovered / active item
+  const nav = document.querySelector('.nav');
+  const indicator = nav.querySelector('.nav__indicator');
+  const items = [...nav.querySelectorAll('.nav__item')];
+  let active = nav.querySelector('.is-active');
+  const moveTo = (el, hover) => {
+    indicator.style.width = el.offsetWidth + 'px';
+    indicator.style.transform = `translateX(${el.offsetLeft}px)`;
+    indicator.classList.toggle('is-hover', !!hover && el !== active);
+  };
+  const setActive = (el) => {
+    items.forEach((i) => i.classList.toggle('is-active', i === el));
+    active = el; moveTo(el);
+  };
+  document.fonts?.ready.then(() => moveTo(active));
+  moveTo(active);
+  // hover only changes the text colour (see styles.css), the pill stays on the active item
+  window.addEventListener('resize', () => moveTo(active));
+
+  // highlight the section you're looking at
+  const map = { work: 0, about: 1, contact: 3 };
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(items[map[e.target.id]]); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['work', 'about', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) so.observe(s); });
+  }
+
+})();
