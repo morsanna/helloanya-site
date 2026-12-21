@@ -11,7 +11,7 @@
 
   // 2. Stagger the load-in elements (header, pill, lead text)
   const order = ['.logo', '.nav', '.pill', '.hero__lead'];
-  const delays = [0, 58, 72, 302];
+  const delays = [0, 60, 120, 180];
   order.forEach((sel, i) => {
     const el = document.querySelector(sel);
     if (el) el.style.setProperty('--d', delays[i] + 'ms');
@@ -22,7 +22,7 @@
   const reveals = document.querySelectorAll('.reveal');
   // small stagger for siblings that appear together
   document.querySelectorAll('.about__copy, .footer__cta').forEach((group) => {
-    group.querySelectorAll(':scope > .reveal').forEach((el, i) => el.style.setProperty('--d', i * 65 + 'ms'));
+    group.querySelectorAll(':scope > .reveal').forEach((el, i) => el.style.setProperty('--d', i * 60 + 'ms'));
   });
   if (reduce || !('IntersectionObserver' in window)) {
     reveals.forEach((el) => el.classList.add('is-visible'));
@@ -57,13 +57,13 @@
       swap.style.width = measure(words[idx]) + 'px';
       nw.getBoundingClientRect();
       cur.classList.add('is-out'); nw.style.transform = 'translateY(0)';
-      setTimeout(() => { cur.remove(); nw.classList.remove('is-next'); nw.style.transform = ''; }, 750);
+      setTimeout(() => { cur.remove(); nw.classList.remove('is-next'); nw.style.transform = ''; }, 500);
     };
     const start = () => { if (!reduce && !timer) timer = setInterval(next, 2000); };
     if (reduce || !('IntersectionObserver' in window)) { title.classList.add('is-visible'); }
     else {
       new IntersectionObserver((entries, obs) => {
-        if (entries[0].isIntersecting) { title.classList.add('is-visible'); setTimeout(start, 1200); obs.disconnect(); }
+        if (entries[0].isIntersecting) { title.classList.add('is-visible'); setTimeout(start, 900); obs.disconnect(); }
       }, { threshold: 0.4 }).observe(title);
     }
     window.addEventListener('resize', () => { swap.style.width = measure(words[idx]) + 'px'; });

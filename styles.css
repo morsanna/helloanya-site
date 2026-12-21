@@ -10,7 +10,7 @@
   --border: #e6e6ea;
   --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.06);
   /* Linear-like easing: quick start, long soft landing */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1); /* cal.com curve */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --container: 1074px;
 }
@@ -36,7 +36,7 @@ main, footer, header { position: relative; z-index: 1; }
 /* ---------- Header ---------- */
 .header {
   position: sticky; top: 0; z-index: 50;
-  transition: background-color .4s var(--ease-out), backdrop-filter .4s, box-shadow .4s;
+  transition: background-color .2s var(--ease-out), backdrop-filter .2s, box-shadow .2s;
 }
 .header.is-scrolled {
   background: rgba(252, 252, 252, 0.72);
@@ -56,14 +56,14 @@ main, footer, header { position: relative; z-index: 1; }
   position: relative; z-index: 1;
   padding: 8px 16px; border-radius: 999px;
   font-size: 14px; line-height: 1.45; color: var(--text-secondary);
-  transition: color .3s var(--ease-out);
+  transition: color .15s var(--ease-out);
 }
 .nav__item:hover { color: var(--text-primary); }
 .nav__item.is-active, .nav__item.is-active:hover { color: var(--accent); font-weight: 500; }
 .nav__indicator {
   position: absolute; top: 4px; left: 0; height: calc(100% - 8px); width: 0;
   background: var(--accent-subtle); border-radius: 999px;
-  transition: transform .5s var(--ease-out), width .5s var(--ease-out), background-color .3s;
+  transition: transform .45s var(--ease-out), width .45s var(--ease-out), background-color .15s;
 }
 
 /* ---------- Hero ---------- */
@@ -87,31 +87,31 @@ main, footer, header { position: relative; z-index: 1; }
 }
 .hero__lead { max-width: 692px; font-size: 18px; line-height: 1.5; color: var(--text-secondary); }
 
-/* split heading into words that rise out of a blur */
+/* split heading into words that rise up (cal.com style: no blur, 0.6s) */
 .word { display: inline-block; white-space: pre; }
 .word > span {
   display: inline-block;
-  opacity: 0; filter: blur(10px); transform: translateY(40%);
-  transition: opacity .72s var(--ease-out), filter .72s var(--ease-out), transform .72s var(--ease-out);
-  transition-delay: calc(var(--i) * 50ms + 108ms);
+  opacity: 0; transform: translateY(30%);
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
+  transition-delay: calc(var(--i) * 30ms + 60ms);
 }
-.is-loaded .word > span { opacity: 1; filter: blur(0); transform: none; }
+.is-loaded .word > span { opacity: 1; transform: none; }
 
 /* elements that fade in on page load */
 [data-anim] {
-  opacity: 0; filter: blur(6px); transform: translateY(12px);
-  transition: opacity .65s var(--ease-out), filter .65s var(--ease-out), transform .65s var(--ease-out);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
   transition-delay: var(--d, 0ms);
 }
-.is-loaded [data-anim] { opacity: 1; filter: blur(0); transform: none; }
+.is-loaded [data-anim] { opacity: 1; transform: none; }
 
 /* elements that fade in on scroll */
 .reveal {
-  opacity: 0; filter: blur(8px); transform: translateY(32px) scale(.985);
-  transition: opacity .8s var(--ease-out), filter .8s var(--ease-out), transform .8s var(--ease-out);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
   transition-delay: var(--d, 0ms);
 }
-.reveal.is-visible { opacity: 1; filter: blur(0); transform: none; }
+.reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Work ---------- */
 .eyebrow-row {
@@ -126,7 +126,7 @@ main, footer, header { position: relative; z-index: 1; }
   position: relative; display: flex; gap: 40px; padding: 40px;
   background: #fff; border: 1px solid var(--border); border-radius: 30px;
   box-shadow: var(--shadow-card); overflow: hidden;
-  transition: box-shadow .6s var(--ease-out), border-color .6s var(--ease-out), opacity .8s var(--ease-out), filter .8s var(--ease-out), transform .8s var(--ease-out);
+  transition: box-shadow .2s var(--ease-out), border-color .2s var(--ease-out), opacity .6s var(--ease-out), transform .6s var(--ease-out);
 }
 .card:hover { box-shadow: 0 12px 40px rgba(20, 23, 26, 0.08); }
 
@@ -142,17 +142,17 @@ main, footer, header { position: relative; z-index: 1; }
 .meta dd { font-weight: 500; line-height: 1.45; }
 .impact { display: flex; flex-direction: column; gap: 4px; }
 .impact p:last-child { line-height: 1.6; }
-.accent { color: var(--accent); background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease-out); }
+.accent { color: var(--accent); background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size .2s var(--ease-out); }
 .accent:hover { background-size: 100% 1px; }
 
 .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; font-weight: 500; line-height: 1.45; align-self: flex-start; }
 .cta__btn {
   position: relative; width: 28px; height: 28px; border-radius: 14px; background: #000;
   display: grid; place-items: center; overflow: hidden;
-  transition: transform .5s var(--ease-out);
+  transition: transform .3s var(--ease-out);
 }
 /* arrow flies out to the right, a new one slides in from the left */
-.cta__arrow { position: absolute; width: 12px; height: 11px; transition: transform .5s var(--ease-out); }
+.cta__arrow { position: absolute; width: 12px; height: 11px; transition: transform .3s var(--ease-out); }
 .cta__arrow--next { transform: translateX(-24px); }
 .cta:hover .cta__btn, .card--link:hover .cta__btn { transform: scale(1.12); }
 .cta:hover .cta__arrow, .card--link:hover .cta__arrow { transform: translateX(24px); }
@@ -169,7 +169,7 @@ main, footer, header { position: relative; z-index: 1; }
 .card__visual--grey { background: linear-gradient(142deg, #f1f1f3 0%, #f8f8f9 50%, #e6e7ea 100%); }
 .visual__img {
   width: 100%; height: 100%; object-fit: cover; object-position: top center;
-  transition: transform 1.2s var(--ease-out);
+  transition: transform .6s var(--ease-out);
 }
 .card:hover .visual__img { transform: scale(1.025); }
 /* shimmer sweep across the grey placeholders */
@@ -182,7 +182,7 @@ main, footer, header { position: relative; z-index: 1; }
 .soon {
   position: relative; padding: 13px 22px; background: #fff; border: 1px solid #5b3dd6; border-radius: 999px;
   color: #5b3dd6; font-size: 15px; font-weight: 500;
-  transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out);
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
 }
 .card:hover .soon { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(91, 61, 214, .18); }
 
@@ -198,7 +198,7 @@ main, footer, header { position: relative; z-index: 1; }
 }
 .link::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--text-primary);
-  transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease-out);
+  transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease-out);
 }
 .link:hover::after { transform: scaleX(1); transform-origin: left; }
 
@@ -208,20 +208,20 @@ main, footer, header { position: relative; z-index: 1; }
 .footer__title { font-size: 40px; font-weight: 600; line-height: 1.2; letter-spacing: -0.022em; color: var(--text-faded); }
 /* heading rises out of a mask, then the verb keeps rolling: create → design → build → make */
 .footer__title { overflow: hidden; padding-bottom: .08em; }
-.footer__line { display: block; transform: translateY(110%); transition: transform .8s var(--ease-out); }
+.footer__line { display: block; transform: translateY(110%); transition: transform .6s var(--ease-out); }
 .footer__title.is-visible .footer__line { transform: none; }
 .swap {
   position: relative; display: inline-block; height: 1.2em; overflow: hidden; vertical-align: bottom;
   white-space: nowrap; color: var(--text-primary);
-  transition: width .7s var(--ease-out);
+  transition: width .45s var(--ease-out);
 }
-.swap__word { display: block; transition: transform .7s var(--ease-out); }
+.swap__word { display: block; transition: transform .45s var(--ease-out); }
 .swap__word.is-next { position: absolute; left: 0; top: 0; transform: translateY(110%); }
 .swap__word.is-out { transform: translateY(-110%); }
 .buttons { display: flex; gap: 12px; }
 .btn {
   position: relative; padding: 12px 24px; border-radius: 999px; font-size: 14px; font-weight: 500; line-height: 1.45;
-  transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out), background-color .3s;
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), background-color .15s;
 }
 .btn--primary { background: var(--text-primary); color: #fff; }
 .btn--primary:hover { box-shadow: 0 8px 24px rgba(20, 23, 26, .25), inset 0 1px 0 rgba(255, 255, 255, .15); transform: translateY(-1px); }
@@ -231,7 +231,7 @@ main, footer, header { position: relative; z-index: 1; }
 .email:active { transform: none; }
 /* email pill with a copy button */
 .email { display: inline-flex; align-items: stretch; padding: 0; }
-.email__link { padding: 12px 16px 12px 24px; border-radius: 999px 0 0 999px; transition: background-color .3s; }
+.email__link { padding: 12px 16px 12px 24px; border-radius: 999px 0 0 999px; transition: background-color .15s; }
 /* hover lives inside the pill: each half lightens on its own, no lift, no shadow */
 .email:hover { box-shadow: none; transform: none; }
 .email__link:hover, .copy:hover { background-color: rgba(255, 255, 255, .1); }
@@ -239,11 +239,11 @@ main, footer, header { position: relative; z-index: 1; }
 .copy {
   position: relative; border: 0; border-radius: 0 999px 999px 0; cursor: pointer; padding: 0 18px 0 14px;
   background: transparent; color: rgba(255, 255, 255, .75); display: grid; place-items: center;
-  transition: color .3s, background-color .3s;
+  transition: color .15s, background-color .15s;
 }
 .copy:hover { color: #fff; }
 .copy:active svg { transform: scale(.85); }
-.copy svg { grid-area: 1 / 1; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease-out), opacity .3s; }
+.copy svg { grid-area: 1 / 1; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease-out), opacity .15s; }
 .copy__check { opacity: 0; transform: scale(.5); }
 .copy.is-copied .copy__icon { opacity: 0; transform: scale(.5); }
 .copy.is-copied .copy__check { opacity: 1; transform: none; }
@@ -251,13 +251,13 @@ main, footer, header { position: relative; z-index: 1; }
   position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translate(-50%, 6px);
   padding: 4px 10px; border-radius: 8px; background: var(--text-primary); color: #fff;
   font-size: 12px; font-weight: 500; white-space: nowrap; pointer-events: none;
-  opacity: 0; filter: blur(4px); transition: opacity .3s var(--ease-out), transform .4s var(--ease-out), filter .3s;
+  opacity: 0; filter: blur(2px); transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), filter .2s;
 }
 .copy.is-copied .copy__tip { opacity: 1; filter: blur(0); transform: translate(-50%, 0); }
 
 .footer__bottom { display: flex; justify-content: space-between; font-size: 12px; line-height: 1.45; color: var(--text-tertiary); }
 .footer__links { display: flex; gap: 24px; }
-.footer__links a { transition: color .3s; }
+.footer__links a { transition: color .15s; }
 .footer__links a:hover { color: var(--text-primary); }
 
 /* ---------- Mobile ---------- */
@@ -290,5 +290,5 @@ main, footer, header { position: relative; z-index: 1; }
 }
 
 /* View case study: a line draws in from the left on hover and leaves to the right */
-.cta__text { background: linear-gradient(currentColor 0 0) 100% 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .5s var(--ease-out); }
+.cta__text { background: linear-gradient(currentColor 0 0) 100% 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .3s var(--ease-out); }
 .cta:hover .cta__text, .card--link:hover .cta__text { background-position: 0 100%; background-size: 100% 1px; }
