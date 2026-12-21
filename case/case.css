@@ -76,7 +76,7 @@
 
 /* impact */
 .results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 64px; }
-.result__num { font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.result__num { font-variant-numeric: tabular-nums; font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 .result__label { margin-top: 8px; color: var(--text-secondary); line-height: 1.6; }
 
 .case-page .footer { margin-top: 120px; }

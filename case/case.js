@@ -34,4 +34,30 @@
     move(first); document.fonts?.ready.then(() => move(first));
     window.addEventListener('resize', () => move(tabs.querySelector('.is-active')));
   }
+
+  // 3. Impact numbers count up from zero when they scroll into view
+  const nums = document.querySelectorAll('[data-count]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (nums.length && !reduce && 'IntersectionObserver' in window) {
+    const show = (el, v) => {
+      const d = +(el.dataset.decimals || 0);
+      el.textContent = v.toFixed(d) + (el.dataset.suffix || '');
+    };
+    nums.forEach((el) => show(el, 0));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const el = e.target, to = parseFloat(el.dataset.count), dur = 1600;
+        const start = performance.now() + 150;
+        const tick = (now) => {
+          const t = Math.min(1, Math.max(0, (now - start) / dur));
+          show(el, to * (1 - Math.pow(1 - t, 4))); // fast start, soft landing
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach((el) => io.observe(el));
+  }
 })();
