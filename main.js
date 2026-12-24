@@ -1,12 +1,27 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 0. Typography: a line never ends with "I", an article, a conjunction or a preposition.
+  // Such a word is tied to the next one with a non-breaking space, on every page.
+  const SHORT = new Set(('a an the i and or but nor so yet as if than that at by for from in into of off on onto out over per to up via ' +
+    'with within without about above across after against along among around before behind below beneath beside between beyond down ' +
+    'during except inside like near outside past since through throughout toward towards under until upon while').split(' '));
+  const isShort = (w) => SHORT.has(w.replace(/^[(“"‘]+/, '').toLowerCase());
+  const tie = (text) => text.replace(/(\S+)[ \t\r\n]+/g, (all, w) => (isShort(w) ? w + '\u00a0' : all));
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const node = texts.currentNode;
+    if (/^(SCRIPT|STYLE|TEXTAREA)$/.test(node.parentElement.tagName)) continue;
+    const tied = tie(node.data);
+    if (tied !== node.data) node.data = tied;
+  }
+
   // 1. Split the big heading into words so each one can rise in turn
   document.querySelectorAll('[data-split]').forEach((el) => {
     const words = el.textContent.trim().split(/\s+/);
     el.innerHTML = words
-      .map((w, i) => `<span class="word"><span style="--i:${i}">${w}</span></span>`)
-      .join(' ');
+      .map((w, i) => `<span class="word"><span style="--i:${i}">${w}</span></span>` + (isShort(w) ? '\u00a0' : ' '))
+      .join('').trim();
   });
 
   // 2. Stagger the load-in elements (header, pill, lead text)
