@@ -176,3 +176,4 @@
   .duo .shot { height: 340px; padding: 24px 0 0 24px; }
   .cards-pair { gap: 12px; }
 }
+.process .compare__tag--final { color: var(--accent); }
