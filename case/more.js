@@ -6,7 +6,7 @@
     { title: 'Mycelium Wallet', sub: 'A non-custodial crypto wallet for people who juggle dozens of accounts', href: 'mycelium.html', letter: 'M', color: '#7655ff' },
     { title: 'Lodging Splits', sub: 'Splits a hotel bill by night and by type of cost', href: 'splits.html', letter: 'C', color: '#0e2a5a' },
     { title: 'Next Gen Platform', sub: 'Corporate expense management system reimagined', letter: 'C', color: '#0e2a5a' },
-    { title: 'Branding Initiative', sub: 'My own initiative to refresh the look of Center’s product', letter: 'C', color: '#0e2a5a' },
+    { title: 'Branding Initiative', sub: 'My own initiative to refresh the look of Center’s product', href: 'branding.html', letter: 'C', color: '#0e2a5a' },
   ];
   const section = document.getElementById('more');
   if (!section) return;

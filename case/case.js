@@ -60,4 +60,38 @@
     }, { threshold: 0.6 });
     nums.forEach((el) => io.observe(el));
   }
+
+  // 4. Carousel: arrows, app names, keyboard and swipe
+  document.querySelectorAll('.carousel').forEach((box) => {
+    const track = box.querySelector('.carousel__track');
+    const total = track.children.length;
+    const names = [...box.querySelectorAll('.carousel__name')];
+    const btns = [...box.querySelectorAll('.carousel__btn')];
+    const count = box.querySelector('.carousel__count');
+    let now = 0;
+    const paint = (i) => {
+      now = i;
+      const text = `${i + 1} / ${total}`;
+      if (count.textContent !== text) count.textContent = text;
+      names.forEach((n, k) => { n.classList.toggle('is-active', k === i); n.setAttribute('aria-current', k === i); });
+      btns[0].disabled = i === 0;
+      btns[1].disabled = i === total - 1;
+    };
+    const go = (i) => {
+      const to = Math.max(0, Math.min(total - 1, i));
+      track.scrollTo({ left: to * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => go(now + Number(b.dataset.dir))));
+    names.forEach((n, i) => n.addEventListener('click', () => go(i)));
+    track.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      go(now + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    track.addEventListener('scroll', () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== now) paint(i);
+    }, { passive: true });
+    paint(0);
+  });
 })();
