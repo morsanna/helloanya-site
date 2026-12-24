@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=9a26a2c4">
 <link rel="stylesheet" href="case/case.css?v=c8907754">
+<link rel="stylesheet" href="case/splits.css?v=6e5f0550">
 <link rel="stylesheet" href="case/more.css?v=a2d02a3c">
 </head>
 <body class="case-page">
@@ -44,7 +45,7 @@
   </section>
 
   <div class="showcase reveal">
-    <img class="showcase__web" src="case/img/splits/same-rate.webp?v=0f2cebee" width="3360" height="2352" alt="Lodging Splits on the web: the split form on the left, the hotel receipt on the right">
+    <div class="anim" role="img" aria-label="A traveler copies the room rate and the taxes from the receipt, the remaining balance drops to zero and the bill is split by night"><img class="showcase__web" src="case/img/splits/same-rate.webp?v=0f2cebee" width="3360" height="2352" alt="Lodging Splits on the web: the split form on the left, the hotel receipt on the right"></div>
     <div class="ph showcase__phone"><img src="case/img/splits/m-list.webp?v=505ef4a3" width="750" height="1770" alt="The same hotel bill split by day in the iPhone app"></div>
   </div>
 
@@ -95,7 +96,7 @@
       </div>
       <div class="reveal">
         <div class="process__text"><h3>Let each company set its own rules</h3><p>Finance admins choose when a split is required, name the fields and link them to their own expense types. Travelers see those fields already filled in with the right type.</p></div>
-        <div class="shot"><img src="case/img/splits/rules.webp?v=6f865d26" width="3360" height="2100" alt="Admin settings with lodging split rules and custom fields" loading="lazy"></div>
+        <div class="shot"><div class="anim rules" role="img" aria-label="An admin creates a lodging split rule and adds two fields to the company settings"><img src="case/img/splits/rules.webp?v=6f865d26" width="3360" height="2100" alt="Admin settings with lodging split rules and custom fields" loading="lazy"></div></div>
       </div>
       <div class="reveal">
         <div class="process__text"><h3>The same flow, rebuilt for the phone</h3><p>On mobile there is no room for a receipt next to the form, so the flow becomes a series of short steps. The balance stays at the top. If the amounts don’t add up, the app says so before anything is submitted.</p></div>
@@ -142,5 +143,6 @@
 <script src="case/more.js?v=98278148"></script>
 <script src="main.js?v=832caf89"></script>
 <script src="case/case.js?v=5956bf69"></script>
+<script src="case/splits.js?v=9d644cf1"></script>
 </body>
 </html>
