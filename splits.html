@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lodging Splits for Center — Case study · Anya Budzinskaya</title>
 <meta name="description" content="How I designed Lodging Splits, a feature in Center that breaks a hotel bill down by night and by type of cost, on web and mobile.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -71,10 +74,10 @@
   </section>
 
   <section class="case-section">
-    <div class="process__text reveal"><h2 class="section-label">Choosing the starting point</h2><p>I looked at how hotels price their stays and saw that most of the time every night costs the same. Then I noticed a problem in my own early design: it asked everyone to choose, even though most people would never need the other option. <span class="strong">So I made “The same every night” the default and cut a touchpoint for the most common case.</span></p><p>The feature name got simpler too: “Itemizations” became “Splits”.</p></div>
+    <div class="process__text reveal"><h2 class="section-label">Choosing the starting point</h2><p>Center is used for business trips. These often fall on weekdays, at a rate the company has agreed with the hotel, so every night costs the same. Then I noticed a problem in my own early design: it made every traveler answer a question that already had a likely answer. <span class="strong">So I made “The same every night” the default and cut a touchpoint. If the prices differ, it takes one click to switch.</span></p><p>The feature name got simpler too: “Itemizations” became “Splits”.</p></div>
     <div class="compare compare--two reveal">
       <figure><p class="compare__tag">Early version</p><img src="case/img/splits/early.webp" width="1400" height="853" alt="Early version: neither answer is selected and there are no amount fields" loading="lazy"><figcaption>Nothing is selected, so the fields stay hidden until you answer.</figcaption></figure>
-      <figure><p class="compare__tag compare__tag--final">Final version</p><img src="case/img/splits/final.webp" width="1400" height="853" alt="Final version: The same every night is selected and the amount fields are visible" loading="lazy"><figcaption>“The same every night” is already selected and the fields are visible right away. In the most common case, that is one click less.</figcaption></figure>
+      <figure><p class="compare__tag compare__tag--final">Final version</p><img src="case/img/splits/final.webp" width="1400" height="853" alt="Final version: The same every night is selected and the amount fields are visible" loading="lazy"><figcaption>“The same every night” is already selected and the fields are visible right away. Different prices are one click away.</figcaption></figure>
     </div>
   </section>
 
