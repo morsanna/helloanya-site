@@ -163,31 +163,33 @@
 p.screen__tag { margin: 0; padding: 7px 16px; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: 13px; line-height: 1.2; text-align: center; color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
 p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-primary); color: #fff; font-weight: 500; }
 .slide img[src*="/use-"] { filter: drop-shadow(0 2px 3px rgba(20, 24, 40, .06)) drop-shadow(0 10px 14px rgba(20, 24, 40, .1)); }
-.after { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 24px; padding: 32px 40px; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
+.with-wheel { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.mini-wheel { display: flex; align-items: center; gap: 20px; flex: none; margin: 0; }
+.mini-wheel .wheel { display: block; width: 112px; height: 112px; }
+.mini-wheel figcaption { font-size: 14px; line-height: 1.45; color: var(--text-primary); }
+.screens--cards { margin-top: 24px; }
+.screen--card img { width: 260px; max-width: 100%; border-radius: 5.8% / 9.2%; }
+.screens--duo { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.screens--duo figure, .screens--duo .screen { height: 100%; }
+.screens--duo .screen { justify-content: space-between; }
+.screens--duo .screen--web img { margin: auto 0; }
+.screen--email img { width: auto; max-width: 100%; height: 420px; border-radius: 12px; }
 .plate { display: block; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
 .plate-fig { display: flex; flex-direction: column; gap: 12px; }
 .plate-fig figcaption { font-size: 14px; color: var(--text-secondary); }
-.cards-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
-.cards-pair img { display: block; border-radius: 5.8% / 9.2%; }
-.duo { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; }
-.duo .shot { height: 460px; padding: 40px 0 0 40px; }
-.duo .shot img { width: 760px; max-width: none; border-radius: 12px 0 0 0; }
-.duo .shot--email { padding: 40px 32px 0; }
-.duo .shot--email img { width: 100%; border-radius: 12px 12px 0 0; }
 
 @media (max-width: 640px) {
   .screens--two { gap: 12px; }
   .screens--three { grid-template-columns: minmax(0, 1fr); }
   .screens--two .screen { gap: 16px; padding: 20px 12px; }
   .screens--two .screen img { width: 78%; }
+  .with-wheel { flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 32px; }
+  .with-wheel .process__text { margin-bottom: 0; }
+  .screens--duo { grid-template-columns: minmax(0, 1fr); }
+  .screens--two .screen--card img { width: 100%; }
   .screens--two:has(.screen--web) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .screens--two .screen--web img { width: 100%; }
-  .after { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px 20px; }
-  .after .slide__chart { width: 140px; }
-  .duo { grid-template-columns: minmax(0, 1fr); }
-  .duo .shot { height: 340px; padding: 24px 0 0 24px; }
-  .cards-pair { gap: 12px; }
-}
+  }
 
 /* Carousel: how other apps use color */
 .carousel { min-width: 0; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; overflow: hidden; }
@@ -214,7 +216,6 @@ p.slide__label { margin: 0 0 16px; font-size: 14px; color: var(--text-primary); 
 .palette text { font-size: 18px; font-weight: 700; text-anchor: middle; }
 .slide__text { max-width: 420px; margin-top: -6px; } /* capital letters start level with the top of the circles */
 .slide__text h4, .slide__text p { margin: 0; font-size: 16px; }
-.after .slide__text { margin-top: 0; }
 .slide__text h4 { margin-bottom: 8px; font-weight: 600; }
 .slide__text p { color: var(--text-primary); }
 @media (max-width: 900px) {
