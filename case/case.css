@@ -105,6 +105,7 @@
 .bill .result__num { font-size: 36px; }
 .bill .result__label { font-size: 14px; }
 .outcome { font-size: 24px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; }
+.outcome__note { margin-top: 16px; color: var(--text-secondary); line-height: 1.6; }
 .process__text .section-label { margin-bottom: 20px; }
 .process__text .section-label + p { color: var(--text-secondary); line-height: 1.6; }
 .compare--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
