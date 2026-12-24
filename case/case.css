@@ -156,10 +156,11 @@
 .screens figure { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .screens figcaption { font-size: 12px; line-height: 1.45; color: var(--text-tertiary); }
 .screen { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 36px 24px 32px; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
-.screen img { display: block; width: 46%; max-width: 220px; height: auto; border-radius: 10.4% / 4.8%; }
+.screen img { display: block; width: 46%; max-width: 220px; height: auto; border-radius: 10.4% / 4.8%; box-shadow: 0 14px 36px rgba(20, 24, 40, .14), 0 2px 6px rgba(20, 24, 40, .06); }
 .screen--web img { width: 100%; max-width: none; border-radius: 12px; }
 p.screen__tag { margin: 0; padding: 7px 16px; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: 13px; line-height: 1.2; text-align: center; color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
 p.screen__tag--mine { background: var(--accent-subtle); }
+.slide img[src*="/use-"] { filter: drop-shadow(0 2px 3px rgba(20, 24, 40, .06)) drop-shadow(0 10px 14px rgba(20, 24, 40, .1)); }
 .after { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 24px; padding: 32px 40px; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
 .plate { display: block; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
 .plate-fig { display: flex; flex-direction: column; gap: 12px; }
@@ -217,7 +218,7 @@ p.slide__label { margin: 0 0 16px; font-size: 14px; color: var(--text-primary); 
 @media (max-width: 900px) {
   .carousel__names { display: none; }
   .slide { padding: 16px 20px 24px; }
-  .slide__shot { margin-right: -20px; overflow: hidden; }
+  .slide__shot { margin: 0 -20px -28px; padding: 0 0 28px 20px; overflow: hidden; }
   .slide__info { grid-template-columns: repeat(2, minmax(0, 160px)); gap: 24px; margin-top: 24px; }
   .slide__text { grid-column: 1 / -1; margin-top: 0; }
 }
