@@ -40,7 +40,7 @@
 .step__num { width: 24px; flex-shrink: 0; font-size: 12px; font-weight: 500; letter-spacing: .12em; color: var(--text-tertiary); padding-top: 4px; }
 .step h3, .process h3 { font-size: 18px; font-weight: 600; line-height: 1.3; margin-bottom: 10px; }
 .step p, .process p { color: var(--text-secondary); line-height: 1.6; }
-.step p .strong { color: var(--text-primary); }
+.step p .strong, .process__text p .strong { color: var(--text-primary); }
 
 /* before & after */
 .ba__head { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
