@@ -1,9 +1,9 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 0. Typography: a line never ends with "I", an article, a conjunction or a preposition.
+  // 0. Typography: a line never ends with "I", "my", an article, a conjunction or a preposition.
   // Such a word is tied to the next one with a non-breaking space, on every page.
-  const SHORT = new Set(('a an the i and or but nor so yet as if than that at by for from in into of off on onto out over per to up via ' +
+  const SHORT = new Set(('a an the i my your his her its our their and or but nor so yet as if than that at by for from in into of off on onto out over per to up via ' +
     'with within without about above across after against along among around before behind below beneath beside between beyond down ' +
     'during except inside like near outside past since through throughout toward towards under until upon while').split(' '));
   const isShort = (w) => SHORT.has(w.replace(/^[(“"‘]+/, '').toLowerCase());
