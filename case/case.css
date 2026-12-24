@@ -6,7 +6,6 @@
 .case-title { margin-top: 12px; font-size: clamp(40px, 7vw, 64px); font-weight: 600; line-height: 1.1; letter-spacing: -0.022em; }
 .case-lead { margin-top: 20px; max-width: 760px; font-size: 18px; line-height: 1.5; color: var(--text-secondary); }
 .case-lead .hl { color: var(--accent); }
-.case-lead .strong { color: var(--text-primary); }
 .facts { margin-top: 36px; display: flex; gap: 72px; flex-wrap: wrap; }
 .facts dt { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 8px; }
 .facts dd { font-size: 16px; font-weight: 500; line-height: 1.45; }
@@ -104,7 +103,7 @@
 .bill__nums { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; }
 .bill .result__num { font-size: 36px; }
 .bill .result__label { font-size: 14px; }
-.outcome { display: flex; flex-direction: column; gap: 16px; color: var(--text-secondary); line-height: 1.6; }
+.outcome { color: var(--text-secondary); line-height: 1.6; }
 .process__text .section-label { margin-bottom: 20px; }
 .process__text p { color: var(--text-secondary); line-height: 1.6; }
 .process__text p + p { margin-top: 16px; }
