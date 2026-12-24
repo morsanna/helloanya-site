@@ -145,15 +145,23 @@
   .col--up, .col--down { animation: none; }
 }
 
-/* ---------- Branding Initiative: phone comparisons on Center's light blue ---------- */
-.case-branding .showcase { background: linear-gradient(45deg, #dcebf8 0%, #eef5fc 50%, #d6e6f6 100%); }
-.case-branding .shot, .case-branding .phones { background: #eaf2fa; }
-.case-branding .ph { box-shadow: 0 18px 40px rgba(14, 76, 128, .16), 0 2px 6px rgba(0, 0, 0, .1); }
-.phones--two { grid-template-columns: repeat(2, minmax(0, 280px)); justify-content: center; gap: 72px; }
-.phones--three { grid-template-columns: repeat(3, minmax(0, 250px)); justify-content: center; gap: 56px; }
-.phones .compare__tag { text-align: center; color: var(--text-secondary); }
-.phones .compare__tag.compare__tag--final { color: var(--accent); }
-.plate { display: block; border-radius: 16px; }
+/* ---------- Branding Initiative ---------- */
+.case-branding .showcase { background: #f5f5f5; }
+.case-branding .shot { background: #f5f5f5; border: 1px solid var(--border); }
+.case-branding .ph { box-shadow: 0 18px 40px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .1); }
+/* the standard for screens, same as Before & after in Mycelium: gray card, label inside, caption below */
+.screens { display: grid; gap: 24px; }
+.screens--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screens--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.screens figure { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.screens figcaption { font-size: 12px; line-height: 1.45; color: var(--text-tertiary); }
+.screen { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 36px 24px 32px; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
+.screen img { display: block; width: 46%; max-width: 220px; height: auto; border-radius: 10.4% / 4.8%; }
+.screen--web img { width: 100%; max-width: none; border-radius: 12px; }
+p.screen__tag { margin: 0; padding: 7px 16px; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: 13px; line-height: 1.2; text-align: center; color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
+p.screen__tag--mine { background: var(--accent-subtle); }
+.after { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 24px; padding: 32px 40px; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
+.plate { display: block; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
 .plate-fig { display: flex; flex-direction: column; gap: 12px; }
 .plate-fig figcaption { font-size: 14px; color: var(--text-secondary); }
 .cards-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
@@ -164,29 +172,30 @@
 .duo .shot--email { padding: 40px 32px 0; }
 .duo .shot--email img { width: 100%; border-radius: 12px 12px 0 0; }
 
-@media (max-width: 960px) {
-  .phones--two, .phones--three { justify-content: start; gap: 24px; }
-  .phones--two { grid-template-columns: repeat(2, minmax(200px, 280px)); }
-  .phones--three { grid-template-columns: repeat(3, minmax(200px, 250px)); }
-}
 @media (max-width: 640px) {
-  .phones--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px 16px; }
+  .screens--two { gap: 12px; }
+  .screens--three { grid-template-columns: minmax(0, 1fr); }
+  .screens--two .screen { gap: 16px; padding: 20px 12px; }
+  .screens--two .screen img { width: 78%; }
+  .screens--two:has(.screen--web) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .screens--two .screen--web img { width: 100%; }
+  .after { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px 20px; }
+  .after .slide__chart { width: 140px; }
   .duo { grid-template-columns: minmax(0, 1fr); }
   .duo .shot { height: 340px; padding: 24px 0 0 24px; }
   .cards-pair { gap: 12px; }
 }
-.process .compare__tag--final { color: var(--accent); }
 
 /* Carousel: how other apps use color */
-.carousel { min-width: 0; border-radius: 24px; background: #eaf2fa; overflow: hidden; }
+.carousel { min-width: 0; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; overflow: hidden; }
 .carousel__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 20px 0; }
-.carousel__names { display: flex; gap: 4px; padding: 4px; border: 1px solid #d3e2f0; border-radius: 999px; background: #fff; }
+.carousel__names { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: #fff; }
 .carousel__name { padding: 8px 16px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: color .15s, background-color .2s; }
 .carousel__name:hover { color: var(--text-primary, #111); }
-.carousel__name.is-active { background: #e8e4fb; color: var(--text-primary, #111); }
+.carousel__name.is-active { background: var(--accent-subtle); color: var(--accent); font-weight: 500; }
 .carousel__nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .carousel__count { margin-right: 8px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
-.carousel__btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #d3e2f0; border-radius: 50%; background: #fff; color: inherit; cursor: pointer; transition: opacity .15s, border-color .15s; }
+.carousel__btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: #fff; color: inherit; cursor: pointer; transition: opacity .15s, border-color .15s; }
 .carousel__btn:hover:not(:disabled) { border-color: #7655ff; }
 .carousel__btn:disabled { opacity: .4; cursor: default; }
 .carousel__track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -194,16 +203,17 @@
 .carousel :focus-visible { outline: 2px solid #7655ff; outline-offset: 2px; }
 .carousel__track:focus-visible { outline-offset: -4px; border-radius: 24px; }
 .slide { flex: 0 0 100%; min-width: 0; margin: 0; box-sizing: border-box; padding: 32px 40px 40px; scroll-snap-align: start; scroll-snap-stop: always; }
-.slide__label { margin: 0 0 16px; font-size: 14px; color: var(--text-secondary); }
+p.slide__label { margin: 0 0 16px; font-size: 14px; color: var(--text-primary); }
 .slide__shot img { display: block; width: 100%; height: auto; }
 .slide__info { display: grid; grid-template-columns: 200px 200px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 40px; font-size: 16px; line-height: 1.5; }
-.slide__chart p { margin: 12px 0 0; font-size: 14px; text-align: center; color: var(--text-secondary); }
-.palette, .slide .wheel { display: block; width: 100%; height: auto; }
+.slide__chart .screen__tag { width: fit-content; margin: 16px auto 0; white-space: nowrap; }
+.palette, .slide__chart .wheel { display: block; width: 100%; height: auto; }
 .palette text { font-size: 18px; font-weight: 700; text-anchor: middle; }
 .slide__text { max-width: 420px; margin-top: -6px; } /* capital letters start level with the top of the circles */
 .slide__text h4, .slide__text p { margin: 0; font-size: 16px; }
+.after .slide__text { margin-top: 0; }
 .slide__text h4 { margin-bottom: 8px; font-weight: 600; }
-.slide__text p { color: var(--text-secondary); }
+.slide__text p { color: var(--text-primary); }
 @media (max-width: 900px) {
   .carousel__names { display: none; }
   .slide { padding: 16px 20px 24px; }
@@ -218,7 +228,7 @@
 /* Color rules: harmonies on the color wheel and 60-30-10 */
 .wheel { display: block; }
 .wheel__line { fill: none; stroke: var(--text-primary); stroke-width: 2; stroke-linejoin: round; }
-.rules { display: grid; gap: 24px; padding: 40px; border-radius: 24px; background: #eaf2fa; }
+.rules { display: grid; gap: 24px; padding: 40px; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
 .harmonies { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .harmony { padding: 24px 16px; border-radius: 16px; background: #fff; text-align: center; font-size: 14px; line-height: 1.45; }
 .harmony .wheel { width: 100%; max-width: 140px; height: auto; margin: 0 auto 16px; }
