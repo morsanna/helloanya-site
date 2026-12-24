@@ -145,3 +145,34 @@
 @media (prefers-reduced-motion: reduce) {
   .col--up, .col--down { animation: none; }
 }
+
+/* ---------- Branding Initiative: phone comparisons on Center's light blue ---------- */
+.case-branding .showcase { background: linear-gradient(45deg, #dcebf8 0%, #eef5fc 50%, #d6e6f6 100%); }
+.case-branding .shot, .case-branding .phones { background: #eaf2fa; }
+.case-branding .ph { box-shadow: 0 18px 40px rgba(14, 76, 128, .16), 0 2px 6px rgba(0, 0, 0, .1); }
+.phones--two { grid-template-columns: repeat(2, minmax(0, 280px)); justify-content: center; gap: 72px; }
+.phones--three { grid-template-columns: repeat(3, minmax(0, 250px)); justify-content: center; gap: 56px; }
+.phones .compare__tag { text-align: center; color: var(--text-secondary); }
+.phones .compare__tag.compare__tag--final { color: var(--accent); }
+.plate { display: block; border-radius: 16px; }
+.plate-fig { display: flex; flex-direction: column; gap: 12px; }
+.plate-fig figcaption { font-size: 14px; color: var(--text-secondary); }
+.cards-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.cards-pair img { display: block; border-radius: 5.8% / 9.2%; }
+.duo { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; }
+.duo .shot { height: 460px; padding: 40px 0 0 40px; }
+.duo .shot img { width: 760px; max-width: none; border-radius: 12px 0 0 0; }
+.duo .shot--email { padding: 40px 32px 0; }
+.duo .shot--email img { width: 100%; border-radius: 12px 12px 0 0; }
+
+@media (max-width: 960px) {
+  .phones--two, .phones--three { justify-content: start; gap: 24px; }
+  .phones--two { grid-template-columns: repeat(2, minmax(200px, 280px)); }
+  .phones--three { grid-template-columns: repeat(3, minmax(200px, 250px)); }
+}
+@media (max-width: 640px) {
+  .phones--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px 16px; }
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .duo .shot { height: 340px; padding: 24px 0 0 24px; }
+  .cards-pair { gap: 12px; }
+}
