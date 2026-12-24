@@ -6,13 +6,14 @@
 <title>Lodging Splits for Center — Case study · Anya Budzinskaya</title>
 <meta name="description" content="How I designed Lodging Splits, a feature in Center that breaks a hotel bill down by night and by type of cost, on web and mobile.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg?v=ba99eb15" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=35007366">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="case/case.css">
+<link rel="stylesheet" href="styles.css?v=9a26a2c4">
+<link rel="stylesheet" href="case/case.css?v=c8907754">
+<link rel="stylesheet" href="case/more.css?v=47c1ef48">
 </head>
 <body class="case-page">
 <header class="header" id="top">
@@ -43,8 +44,8 @@
   </section>
 
   <div class="showcase reveal">
-    <img class="showcase__web" src="case/img/splits/same-rate.webp" width="2160" height="1512" alt="Lodging Splits on the web: the split form on the left, the hotel receipt on the right">
-    <div class="ph showcase__phone"><img src="case/img/splits/m-list.webp" width="480" height="1133" alt="The same hotel bill split by day in the iPhone app"></div>
+    <img class="showcase__web" src="case/img/splits/same-rate.webp?v=0f2cebee" width="3360" height="2352" alt="Lodging Splits on the web: the split form on the left, the hotel receipt on the right">
+    <div class="ph showcase__phone"><img src="case/img/splits/m-list.webp?v=505ef4a3" width="750" height="1770" alt="The same hotel bill split by day in the iPhone app"></div>
   </div>
 
   <section class="case-section reveal">
@@ -74,10 +75,10 @@
   </section>
 
   <section class="case-section">
-    <div class="process__text reveal"><h2 class="section-label">Choosing the starting point</h2><p>Center is used for business trips. These often fall on weekdays, at a rate the company has agreed with the hotel, so every night costs the same. Then I noticed a problem in my own early design: it made every traveler answer a question that already had a likely answer. <span class="strong">So I made “The same every night” the default and cut a touchpoint. If the prices differ, it takes one click to switch.</span></p><p>The feature name got simpler too: “Itemizations” became “Splits”.</p></div>
+    <div class="process__text reveal"><h2 class="section-label">Choosing the starting point</h2><p>Center is used for business trips. These often fall on weekdays, at a rate the company has agreed with the hotel, so every night costs the same. Then I noticed a problem in my own early design: it made every traveler answer a question that already had a likely answer. <span class="strong">My decision: preselect “The same every night”. This reduced the number of touchpoints in the default flow, while different nightly rates stay one click away.</span></p><p>The feature name got simpler too: “Itemizations” became “Splits”.</p></div>
     <div class="compare compare--two reveal">
-      <figure><p class="compare__tag">Early version</p><img src="case/img/splits/early.webp" width="1400" height="853" alt="Early version: neither answer is selected and there are no amount fields" loading="lazy"><figcaption>Nothing is selected, so the fields stay hidden until you answer.</figcaption></figure>
-      <figure><p class="compare__tag compare__tag--final">Final version</p><img src="case/img/splits/final.webp" width="1400" height="853" alt="Final version: The same every night is selected and the amount fields are visible" loading="lazy"><figcaption>“The same every night” is already selected and the fields are visible right away. Different prices are one click away.</figcaption></figure>
+      <figure><p class="compare__tag">Early version</p><img src="case/img/splits/early.webp?v=f21370e5" width="1872" height="1140" alt="Early version: neither answer is selected and there are no amount fields" loading="lazy"><figcaption>Nothing is selected, so the fields stay hidden until you answer.</figcaption></figure>
+      <figure><p class="compare__tag compare__tag--final">Final version</p><img src="case/img/splits/final.webp?v=7a30a4c8" width="1871" height="1140" alt="Final version: The same every night is selected and the amount fields are visible" loading="lazy"><figcaption>“The same every night” is already selected and the fields are visible right away.</figcaption></figure>
     </div>
   </section>
 
@@ -86,28 +87,30 @@
     <div class="process features">
       <div class="reveal">
         <div class="process__text"><h3>Start with one question</h3><p>Were your nights the same price, or not? If they were, you enter each amount once and Center repeats it for every night. In the example, that is two amounts instead of eight. If they weren’t, every night gets its own fields.</p></div>
-        <div class="shot"><img src="case/img/splits/different-rate.webp" width="2160" height="1512" alt="Not the same every night is selected: each date has its own room rate and taxes fields" loading="lazy"></div>
+        <div class="shot"><img src="case/img/splits/different-rate.webp?v=d22e0613" width="3360" height="2352" alt="Not the same every night is selected: each date has its own room rate and taxes fields" loading="lazy"></div>
       </div>
       <div class="reveal">
         <div class="process__text"><h3>Keep the receipt and the balance in view</h3><p>The receipt stays next to the form, so people can copy amounts without switching screens. A remaining balance updates as they type. If the finished splits don’t add up to the total, it turns red.</p></div>
-        <div class="shot shot--detail"><img src="case/img/splits/balance.webp" width="1872" height="855" alt="The last day of the split with a red remaining balance of minus 40 dollars and the message Remaining balance must be 0" loading="lazy"></div>
+        <div class="shot shot--detail"><img src="case/img/splits/balance.webp?v=1747041f" width="2808" height="1282" alt="The last day of the split with a red remaining balance of minus 40 dollars and the message Remaining balance must be 0" loading="lazy"></div>
       </div>
       <div class="reveal">
         <div class="process__text"><h3>Let each company set its own rules</h3><p>Finance admins choose when a split is required, name the fields and link them to their own expense types. Travelers see those fields already filled in with the right type.</p></div>
-        <div class="shot"><img src="case/img/splits/rules.webp" width="2160" height="1350" alt="Admin settings with lodging split rules and custom fields" loading="lazy"></div>
+        <div class="shot"><img src="case/img/splits/rules.webp?v=6f865d26" width="3360" height="2100" alt="Admin settings with lodging split rules and custom fields" loading="lazy"></div>
       </div>
       <div class="reveal">
         <div class="process__text"><h3>The same flow, rebuilt for the phone</h3><p>On mobile there is no room for a receipt next to the form, so the flow becomes a series of short steps. The balance stays at the top. If the amounts don’t add up, the app says so before anything is submitted.</p></div>
         <div class="phones" tabindex="0" role="group" aria-label="Five steps of the mobile flow">
-          <figure><div class="ph"><img src="case/img/splits/m-question.webp" width="480" height="1133" alt="A choice between The same every night and Not the same every night" loading="lazy"></div><figcaption>Answer the question</figcaption></figure>
-          <figure><div class="ph"><img src="case/img/splits/m-amounts.webp" width="480" height="1133" alt="Fields for the room rate and taxes" loading="lazy"></div><figcaption>Enter the amounts</figcaption></figure>
-          <figure><div class="ph"><img src="case/img/splits/m-list.webp" width="480" height="1133" alt="Splits listed by day with a zero balance" loading="lazy"></div><figcaption>Check the list by day</figcaption></figure>
-          <figure><div class="ph"><img src="case/img/splits/m-error.webp" width="480" height="1133" alt="A message: Unable to submit, split amounts do not add up" loading="lazy"></div><figcaption>See when it doesn’t add up</figcaption></figure>
-          <figure><div class="ph"><img src="case/img/splits/m-edit.webp" width="480" height="1133" alt="Two splits selected, with Edit and Delete buttons" loading="lazy"></div><figcaption>Fix several splits at once</figcaption></figure>
+          <figure><div class="ph"><img src="case/img/splits/m-question.webp?v=555dfd83" width="750" height="1770" alt="A choice between The same every night and Not the same every night" loading="lazy"></div><figcaption>Answer the question</figcaption></figure>
+          <figure><div class="ph"><img src="case/img/splits/m-amounts.webp?v=1c949544" width="750" height="1770" alt="Fields for the room rate and taxes" loading="lazy"></div><figcaption>Enter the amounts</figcaption></figure>
+          <figure><div class="ph"><img src="case/img/splits/m-list.webp?v=505ef4a3" width="750" height="1770" alt="Splits listed by day with a zero balance" loading="lazy"></div><figcaption>Check the list by day</figcaption></figure>
+          <figure><div class="ph"><img src="case/img/splits/m-error.webp?v=b9f9d0a2" width="750" height="1770" alt="A message: Unable to submit, split amounts do not add up" loading="lazy"></div><figcaption>See when it doesn’t add up</figcaption></figure>
+          <figure><div class="ph"><img src="case/img/splits/m-edit.webp?v=a6eabca4" width="750" height="1770" alt="Two splits selected, with Edit and Delete buttons" loading="lazy"></div><figcaption>Fix several splits at once</figcaption></figure>
         </div>
       </div>
     </div>
   </section>
+
+  <section class="case-section more" id="more" data-current="splits.html"></section>
 </main>
 
 <footer class="footer container" id="contact">
@@ -136,7 +139,8 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
-<script src="case/case.js"></script>
+<script src="case/more.js?v=69677e95"></script>
+<script src="main.js?v=832caf89"></script>
+<script src="case/case.js?v=5956bf69"></script>
 </body>
 </html>

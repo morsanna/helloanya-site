@@ -6,13 +6,14 @@
 <title>Mycelium Wallet — Case study · Anya Budzinskaya</title>
 <meta name="description" content="How I redesigned the home screen, exchange flow and design system of Mycelium, a non-custodial crypto wallet.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg?v=ba99eb15" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=35007366">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="case/case.css">
+<link rel="stylesheet" href="styles.css?v=9a26a2c4">
+<link rel="stylesheet" href="case/case.css?v=c8907754">
+<link rel="stylesheet" href="case/more.css?v=47c1ef48">
 </head>
 <body class="case-page">
 <header class="header" id="top">
@@ -66,14 +67,14 @@
     </div>
     <div class="panels">
     <div class="panel compare is-active" id="p-accounts">
-      <figure><img src="case/img/ba-old.webp" alt="Old design: one long list of accounts"><figcaption>One long list, balances in mBTC, no total</figcaption></figure>
-      <figure><img src="case/img/ba-2022.webp" alt="My design, 2022: accounts grouped by network"><figcaption>Accounts grouped by network, total balance on top</figcaption></figure>
-      <figure><img src="case/img/ba-2026.webp" alt="Current app design, 2026"><figcaption>The same grouped structure, still in use</figcaption></figure>
+      <figure><img src="case/img/ba-old.webp?v=4fe1754b" alt="Old design: one long list of accounts"><figcaption>One long list, balances in mBTC, no total</figcaption></figure>
+      <figure><img src="case/img/ba-2022.webp?v=a4f08422" alt="My design, 2022: accounts grouped by network"><figcaption>Accounts grouped by network, total balance on top</figcaption></figure>
+      <figure><img src="case/img/ba-2026.webp?v=136a9061" alt="Current app design, 2026"><figcaption>The same grouped structure, still in use</figcaption></figure>
     </div>
     <div class="panel compare" id="p-exchange">
-      <figure><img src="case/img/ba-ex-old.webp" alt="Old design: exchange only into BTC"><figcaption>Exchange only into BTC, with a warning that the rate may change</figcaption></figure>
-      <figure><img src="case/img/ba-ex-2022.webp" alt="My design, 2022: exchange with a fixed rate and slide to confirm"><figcaption>Any coin to any coin, fixed rate, visible fees, slide to confirm</figcaption></figure>
-      <figure><img src="case/img/ba-ex-2026.webp" alt="Current app design, 2026: exchange as its own tab"><figcaption>Exchange still has its own tab, with the same spend and receive structure</figcaption></figure>
+      <figure><img src="case/img/ba-ex-old.webp?v=2d769100" alt="Old design: exchange only into BTC"><figcaption>Exchange only into BTC, with a warning that the rate may change</figcaption></figure>
+      <figure><img src="case/img/ba-ex-2022.webp?v=48ee29b0" alt="My design, 2022: exchange with a fixed rate and slide to confirm"><figcaption>Any coin to any coin, fixed rate, visible fees, slide to confirm</figcaption></figure>
+      <figure><img src="case/img/ba-ex-2026.webp?v=5a0b2941" alt="Current app design, 2026: exchange as its own tab"><figcaption>Exchange still has its own tab, with the same spend and receive structure</figcaption></figure>
     </div>
     </div>
   </section>
@@ -83,17 +84,17 @@
     <div class="process">
       <div class="reveal">
         <div class="process__text"><h3>Auditing the current app</h3><p>I started by going through every screen of the existing app and writing down where people would get stuck. Three problems kept coming up: there was no overview of your money, swapping coins was hard to find and felt risky, and the interface spoke in developer terms.</p></div>
-        <img src="case/img/audit.webp" alt="Screens of the old app with handwritten notes on where people got stuck" loading="lazy">
+        <img src="case/img/audit.webp?v=b1d3a6ed" alt="Screens of the old app with handwritten notes on where people got stuck" loading="lazy">
       </div>
       <div class="reveal">
         <div class="process__text"><h3>Reviewing competitors</h3><p>Next, I looked at how other crypto wallets handle the same jobs: showing many accounts at once, backing up keys, and exchanging coins. I noted what felt clear and what added friction, and used that as a reference point.</p></div>
-        <img src="case/img/competitors.webp" alt="Screens of other crypto wallets with notes" loading="lazy">
+        <img src="case/img/competitors.webp?v=38da3ec8" alt="Screens of other crypto wallets with notes" loading="lazy">
       </div>
       <div class="reveal">
         <div class="process__text"><h3>Wireframes and flows</h3><p>Before any visual design, I mapped the main flows (adding an account, backing up a seed, making an exchange) and wireframed the screens in grayscale. This let us agree on structure with the team before spending time on details.</p></div>
         <div class="stack">
-          <img src="case/img/wireframes.webp" alt="A grayscale wireframe next to the final design" loading="lazy">
-          <img src="case/img/flows.webp" alt="Map of the main flows" loading="lazy">
+          <img src="case/img/wireframes.webp?v=487a2677" alt="A grayscale wireframe next to the final design" loading="lazy">
+          <img src="case/img/flows.webp?v=52d844a7" alt="Map of the main flows" loading="lazy">
         </div>
       </div>
     </div>
@@ -118,6 +119,8 @@
       </div>
     </div>
   </section>
+
+  <section class="case-section more" id="more" data-current="mycelium.html"></section>
 </main>
 
 <footer class="footer container" id="contact">
@@ -146,7 +149,8 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
-<script src="case/case.js"></script>
+<script src="case/more.js?v=69677e95"></script>
+<script src="main.js?v=832caf89"></script>
+<script src="case/case.js?v=5956bf69"></script>
 </body>
 </html>
