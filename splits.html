@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lodging Splits for Center — Case study · Anya Budzinskaya</title>
+<meta name="description" content="How I designed Lodging Splits, a feature in Center that breaks a hotel bill down by night and by type of cost, on web and mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="case/case.css">
+</head>
+<body class="case-page">
+<header class="header" id="top">
+  <div class="container header__row">
+    <a href="index.html" class="logo" data-anim>Anya Budzinskaya</a>
+    <nav class="nav" data-anim aria-label="Main">
+      <span class="nav__indicator" aria-hidden="true"></span>
+      <a href="index.html#work" class="nav__item is-active">Work</a>
+      <a href="index.html#about" class="nav__item">About</a>
+      <a href="https://studio.helloanya.com" target="_blank" rel="noopener" class="nav__item">Illustration ↗</a>
+      <a href="#contact" class="nav__item">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="case-hero">
+    <a href="index.html#work" class="back" data-anim>← All work</a>
+    <p class="eyebrow" data-anim>Case study — Center · 2023</p>
+    <h1 class="case-title" data-split>Lodging Splits</h1>
+    <p class="case-lead hero__lead" data-anim>Center is an expense platform for small and mid-size companies. <span class="hl">I designed Lodging Splits, a feature that breaks a hotel bill down by night and by type of cost,</span> so business travelers don’t have to work it out by hand. <span class="strong">It shipped while I was on the team, and nothing like it existed in Center before.</span></p>
+    <dl class="facts" data-anim style="--d:380ms">
+      <div><dt>Role</dt><dd>Product designer, end to end</dd></div>
+      <div><dt>Year</dt><dd>2023</dd></div>
+      <div><dt>Scope</dt><dd>Employee flow, admin settings</dd></div>
+      <div><dt>Platform</dt><dd>Web and mobile</dd></div>
+    </dl>
+  </section>
+
+  <div class="showcase reveal">
+    <img class="showcase__web" src="case/img/splits/same-rate.webp" width="2160" height="1512" alt="Lodging Splits on the web: the split form on the left, the hotel receipt on the right">
+    <div class="ph showcase__phone"><img src="case/img/splits/m-list.webp" width="480" height="1133" alt="The same hotel bill split by day in the iPhone app"></div>
+  </div>
+
+  <section class="case-section reveal">
+    <div class="row">
+      <h2 class="section-label">Problem</h2>
+      <div class="row__body steps">
+        <div class="step"><span class="step__num">01</span><div><h3>One charge, many costs</h3><p>A hotel stay reaches the company as a single card charge. The receipt behind it lists the room and several taxes for every night.</p></div></div>
+        <div class="step"><span class="step__num">02</span><div><h3>The math was on the traveler</h3><p>Center had no way to split the bill. People had to work out for themselves how much went to the room, the taxes and everything else.</p></div></div>
+        <div class="step"><span class="step__num">03</span><div><h3>Nights don’t always cost the same</h3><p>Weekends and holidays are often more expensive, so dividing the total by the number of nights gives the wrong answer.</p></div></div>
+        <div class="bill">
+          <p class="bill__title">The example bill in this case study</p>
+          <div class="bill__nums">
+            <div><p class="result__num">$504.64</p><p class="result__label">One charge on the card</p></div>
+            <div><p class="result__num">4</p><p class="result__label">Nights in the hotel</p></div>
+            <div><p class="result__num">16</p><p class="result__label">Lines on the receipt</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal">
+    <div class="row">
+      <h2 class="section-label">Outcome</h2>
+      <div class="row__body"><p class="outcome">Lodging Splits shipped on web and mobile, and I saw people start using it while I was still at Center.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <div class="process__text reveal"><h2 class="section-label">Choosing the starting point</h2><p>I explored the flow in several rounds before handing it over. One thing that changed was what people see first. The feature name also changed, from “Itemizations” to the simpler “Splits”.</p></div>
+    <div class="compare compare--two reveal">
+      <figure><p class="compare__tag">Early version</p><img src="case/img/splits/early.webp" width="1400" height="790" alt="Early version: neither answer is selected and there are no amount fields" loading="lazy"><figcaption>Nothing is selected, so the fields stay hidden until you answer.</figcaption></figure>
+      <figure><p class="compare__tag compare__tag--final">Final version</p><img src="case/img/splits/final.webp" width="1400" height="790" alt="Final version: The same every night is selected and the amount fields are visible" loading="lazy"><figcaption>“The same every night” is already selected, because most stays cost the same each night. The fields are visible right away.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2 class="section-label reveal" style="margin-bottom:40px">Key decisions</h2>
+    <div class="process features">
+      <div class="reveal">
+        <div class="process__text"><h3>Start with one question</h3><p>Were your nights the same price, or not? If they were, you enter each amount once and Center repeats it for every night. In the example, that is two amounts instead of eight. If they weren’t, every night gets its own fields.</p></div>
+        <div class="shot"><img src="case/img/splits/different-rate.webp" width="2160" height="1512" alt="Not the same every night is selected: each date has its own room rate and taxes fields" loading="lazy"></div>
+      </div>
+      <div class="reveal">
+        <div class="process__text"><h3>Keep the receipt and the balance in view</h3><p>The receipt stays next to the form, so people can copy amounts without switching screens. A remaining balance updates as they type. If the finished splits don’t add up to the total, it turns red.</p></div>
+        <div class="shot shot--detail"><img src="case/img/splits/balance.webp" width="1900" height="840" alt="The last day of the split with a red remaining balance of minus 40 dollars and the message Remaining balance must be 0" loading="lazy"></div>
+      </div>
+      <div class="reveal">
+        <div class="process__text"><h3>Let each company set its own rules</h3><p>Finance admins choose when a split is required, name the fields and link them to their own expense types. Travelers see those fields already filled in with the right type.</p></div>
+        <div class="shot"><img src="case/img/splits/rules.webp" width="2160" height="1350" alt="Admin settings with lodging split rules and custom fields" loading="lazy"></div>
+      </div>
+      <div class="reveal">
+        <div class="process__text"><h3>The same flow, rebuilt for the phone</h3><p>On mobile there is no room for a receipt next to the form, so the flow becomes a series of short steps. The balance stays at the top. If the amounts don’t add up, the app says so before anything is submitted.</p></div>
+        <div class="phones" tabindex="0" role="group" aria-label="Five steps of the mobile flow">
+          <figure><div class="ph"><img src="case/img/splits/m-question.webp" width="480" height="1133" alt="A choice between The same every night and Not the same every night" loading="lazy"></div><figcaption>Answer the question</figcaption></figure>
+          <figure><div class="ph"><img src="case/img/splits/m-amounts.webp" width="480" height="1133" alt="Fields for the room rate and taxes" loading="lazy"></div><figcaption>Enter the amounts</figcaption></figure>
+          <figure><div class="ph"><img src="case/img/splits/m-list.webp" width="480" height="1133" alt="Splits listed by day with a zero balance" loading="lazy"></div><figcaption>Check the list by day</figcaption></figure>
+          <figure><div class="ph"><img src="case/img/splits/m-error.webp" width="480" height="1133" alt="A message: Unable to submit, split amounts do not add up" loading="lazy"></div><figcaption>See when it doesn’t add up</figcaption></figure>
+          <figure><div class="ph"><img src="case/img/splits/m-edit.webp" width="480" height="1133" alt="Two splits selected, with Edit and Delete buttons" loading="lazy"></div><figcaption>Fix several splits at once</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer container" id="contact">
+  <div class="footer__cta">
+    <p class="footer__title" aria-label="Let’s create something great together."><span class="footer__line" aria-hidden="true">Let’s <span class="swap"><span class="swap__word">create</span></span> something<br>great together.</span></p>
+    <div class="buttons reveal">
+      <div class="btn btn--primary email">
+        <a href="mailto:work@helloanya.com" class="email__link">work@helloanya.com</a>
+        <span class="email__sep" aria-hidden="true"></span>
+        <button type="button" class="copy" data-copy="work@helloanya.com" aria-label="Copy email">
+          <svg class="copy__icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>
+          <svg class="copy__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>
+          <span class="copy__tip" role="status">Copied</span>
+        </button>
+      </div>
+      <a href="Anya-Budzinskaya-Product-Designer.pdf" target="_blank" rel="noopener" class="btn btn--secondary">About &amp; CV</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Anya Budzinskaya</span>
+    <div class="footer__links">
+      <a href="https://www.linkedin.com/in/anya-budzinskaya-171315138" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.behance.net/anyabudzinskaya1" target="_blank" rel="noopener">Behance</a>
+      <a href="https://studio.helloanya.com" target="_blank" rel="noopener">Illustration ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="case/case.js"></script>
+</body>
+</html>
