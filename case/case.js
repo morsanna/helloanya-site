@@ -65,7 +65,7 @@
     const track = box.querySelector('.carousel__track');
     const total = track.children.length;
     const names = [...box.querySelectorAll('.carousel__name')];
-    const btns = [...box.querySelectorAll('.carousel__btn')];
+    const btns = [...box.querySelectorAll('.carousel__btn[data-dir]')];
     const count = box.querySelector('.carousel__count');
     let now = 0;
     const paint = (i) => {
@@ -80,11 +80,12 @@
       const to = Math.max(0, Math.min(total - 1, i));
       track.scrollTo({ left: to * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
     };
-    btns.forEach((b) => b.addEventListener('click', () => go(now + Number(b.dataset.dir))));
-    names.forEach((n, i) => n.addEventListener('click', () => go(i)));
+    btns.forEach((b) => b.addEventListener('click', () => { setAuto(false); go(now + Number(b.dataset.dir)); }));
+    names.forEach((n, i) => n.addEventListener('click', () => { setAuto(false); go(i); }));
     track.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
+      setAuto(false);
       go(now + (e.key === 'ArrowRight' ? 1 : -1));
     });
     track.addEventListener('scroll', () => {
@@ -92,6 +93,50 @@
       if (i !== now) paint(i);
     }, { passive: true });
     paint(0);
+
+    // Turns the pages by itself until the reader takes over; hovering only pauses it
+    const toggle = box.querySelector('.carousel__auto');
+    const wait = 7000;
+    let auto = false, seen = false, over = false, spent = 0, last = 0, raf = 0;
+    function setAuto(on) {
+      if (!toggle) return;
+      auto = on; spent = 0;
+      box.classList.toggle('is-auto', on);
+      toggle.setAttribute('aria-label', on ? 'Pause' : 'Play');
+      count.setAttribute('aria-live', on ? 'off' : 'polite');
+      box.style.setProperty('--spent', 0);
+      run();
+    }
+    function run() {
+      cancelAnimationFrame(raf);
+      last = 0;
+      if (auto && seen && !over) raf = requestAnimationFrame(tick);
+    }
+    function tick(t) {
+      spent += last ? Math.min(t - last, 100) : 0;
+      last = t;
+      if (spent >= wait) {
+        spent = 0;
+        if (now < total - 1) go(now + 1);
+        else { // from the last app back to the first: a soft fade instead of a long rewind
+          track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease' }).onfinish = () => {
+            track.scrollTo({ left: 0, behavior: 'instant' });
+            track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease' });
+          };
+        }
+      }
+      box.style.setProperty('--spent', (spent / wait).toFixed(3));
+      raf = requestAnimationFrame(tick);
+    }
+    if (toggle && 'IntersectionObserver' in window) {
+      toggle.addEventListener('click', () => setAuto(!auto));
+      track.addEventListener('pointerdown', () => setAuto(false));
+      track.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) setAuto(false); }, { passive: true });
+      box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { over = true; run(); } });
+      box.addEventListener('pointerleave', () => { over = false; run(); });
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: 0.5 }).observe(box);
+      setAuto(!reduce);
+    }
   });
 
   // 5. Color wheels put their harmony together when they scroll into view
@@ -127,5 +172,78 @@
       build(e.target);
     }), { threshold: 0.7 });
     wheels.forEach((w) => { w.classList.add('wheel--wait'); io.observe(w); });
+  }
+
+  // 6. Color proportions: circles drift slowly, lean on the edge and on each other, never overlap
+  const palettes = document.querySelectorAll('.palette');
+  if (palettes.length && !reduce && 'IntersectionObserver' in window) {
+    const C = 279, soft = 14;
+    palettes.forEach((svg, n) => {
+      const texts = [...svg.querySelectorAll('text')].map((el) => ({ el, x: +el.getAttribute('x'), y: +el.getAttribute('y') - 6 }));
+      const circles = [...svg.querySelectorAll('circle')].slice(1);
+      const bodies = circles.map((el) => ({ x: +el.getAttribute('cx'), y: +el.getAttribute('cy'), r: +el.getAttribute('r'), els: [el] }));
+      texts.forEach((t) => { // a word inside a circle travels with it, the others float on their own
+        const home = bodies.find((b) => b.els[0].tagName === 'circle' && Math.hypot(b.x - t.x, b.y - t.y) < b.r);
+        if (home) home.els.push(t.el);
+        else bodies.push({ x: t.x, y: t.y, r: 24, els: [t.el] });
+      });
+      bodies.forEach((b, i) => {
+        const a = i * 2.4 + n; // different directions, same on every visit
+        Object.assign(b, { x0: b.x, y0: b.y, speed: b.r > 30 ? 13 : 10, turn: i * 1.7 + n });
+        b.vx = Math.cos(a) * b.speed; b.vy = Math.sin(a) * b.speed;
+      });
+      const step = (dt, time) => {
+        const cushion = (b, nx, ny, gap) => { // slows the approach a little, so the touch stays light
+          if (gap < soft) { const f = 14 * (1 - Math.max(gap, 0) / soft) * dt; b.vx += nx * f; b.vy += ny * f; }
+        };
+        for (let i = 0; i < bodies.length; i++) {
+          const b = bodies[i], d = Math.hypot(b.x - C, b.y - C) || 1, ex = (C - b.x) / d, ey = (C - b.y) / d, room = C - 4 - d - b.r;
+          cushion(b, ex, ey, room);
+          const into = b.vx * ex + b.vy * ey;
+          if (room <= 0 && into < 0) { b.vx -= 2 * into * ex; b.vy -= 2 * into * ey; }
+          for (let k = i + 1; k < bodies.length; k++) {
+            const o = bodies[k], dx = b.x - o.x, dy = b.y - o.y, l = Math.hypot(dx, dy) || 1, nx = dx / l, ny = dy / l, gap = l - b.r - o.r - 2;
+            const mb = b.r * b.r, mo = o.r * o.r;
+            cushion(b, nx, ny, gap + soft * mb / (mb + mo)); cushion(o, -nx, -ny, gap + soft * mo / (mb + mo));
+            const meet = (b.vx - o.vx) * nx + (b.vy - o.vy) * ny;
+            if (gap <= 0 && meet < 0) { // light bounce, the small circle gives way to the big one
+              const p = 2 * meet / (mb + mo);
+              b.vx -= p * mo * nx; b.vy -= p * mo * ny; o.vx += p * mb * nx; o.vy += p * mb * ny;
+            }
+          }
+        }
+        bodies.forEach((b) => {
+          const w = Math.sin(time * 0.23 + b.turn) * 0.25 * dt; // a slight wander, so the path is never straight
+          [b.vx, b.vy] = [b.vx - b.vy * w, b.vy + b.vx * w];
+          const v = Math.hypot(b.vx, b.vy) || 1, k = 1 + (b.speed / v - 1) * Math.min(1, dt * 1.5);
+          b.vx *= k; b.vy *= k; b.x += b.vx * dt; b.y += b.vy * dt;
+        });
+        for (let r = 0; r < 12; r++) for (let i = 0; i < bodies.length; i++) { // safety net: no overlap, ever
+          const b = bodies[i];
+          for (let k = i + 1; k < bodies.length; k++) {
+            const o = bodies[k], dx = b.x - o.x, dy = b.y - o.y, l = Math.hypot(dx, dy) || 1, over = b.r + o.r - l;
+            if (over <= 0) continue;
+            const part = o.r * o.r / (b.r * b.r + o.r * o.r), e = over + 0.05;
+            b.x += dx / l * e * part; b.y += dy / l * e * part;
+            o.x -= dx / l * e * (1 - part); o.y -= dy / l * e * (1 - part);
+          }
+          const d = Math.hypot(b.x - C, b.y - C), out = d + b.r - C;
+          if (out > 0) { b.x -= (b.x - C) / d * out; b.y -= (b.y - C) / d * out; }
+        }
+      };
+      let raf = 0, last = 0, time = 0;
+      const tick = (t) => {
+        const dt = last ? Math.min((t - last) / 1000, 0.04) : 0;
+        last = t; time += dt;
+        if (dt) step(dt * Math.min(1, 0.1 + time / 2), time); // gentle start
+        bodies.forEach((b) => b.els.forEach((el) => el.setAttribute('transform', `translate(${(b.x - b.x0).toFixed(2)} ${(b.y - b.y0).toFixed(2)})`)));
+        raf = requestAnimationFrame(tick);
+      };
+      svg.moving = bodies;
+      new IntersectionObserver(([e]) => {
+        cancelAnimationFrame(raf); last = 0;
+        if (e.isIntersecting) raf = requestAnimationFrame(tick);
+      }, { threshold: 0.05 }).observe(svg);
+    });
   }
 })();

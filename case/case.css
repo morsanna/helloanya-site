@@ -222,6 +222,10 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
 .carousel__name { padding: 8px 16px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: color .15s, background-color .2s; }
 .carousel__name:hover { color: var(--text-primary, #111); }
 .carousel__name.is-active { background: var(--accent-subtle); color: var(--accent); font-weight: 500; }
+.is-auto .carousel__name.is-active { background: linear-gradient(90deg, #ddd5ff calc(var(--spent, 0) * 100%), var(--accent-subtle) 0); }
+.carousel__auto { margin-right: 4px; }
+.carousel__auto .play, .is-auto .carousel__auto .pause { display: block; }
+.carousel__auto .pause, .is-auto .carousel__auto .play { display: none; }
 .carousel__nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .carousel__count { margin-right: 8px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
 .carousel__btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: #fff; color: inherit; cursor: pointer; transition: opacity .15s, border-color .15s; }
@@ -298,3 +302,8 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
   .ratio__b { padding-block: 25px !important; }
   .ratio__c { padding-block: 8px !important; }
 }
+
+/* Note with a pill: My impact, My decision */
+.note { max-width: 760px; margin-top: 24px; padding: 20px 24px 22px; border-radius: 16px; background: #f4f1ff; }
+.note__pill { display: inline-block; margin-bottom: 12px; padding: 7px 12px; border-radius: 999px; background: #fff; color: #5f3df0; font-size: 14px; line-height: 1; font-weight: 500; }
+.note p { margin: 0; color: var(--text-primary); }
