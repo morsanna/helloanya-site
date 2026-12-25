@@ -329,3 +329,16 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
 .choice h3 { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; line-height: 1.4; }
 .choice .decision__num { flex: none; margin: 0; }
 .choice .brief { margin-top: 20px; }
+
+/* Center and American Express: a pill above the title and a card that closes the Outcome */
+.case-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 36px; }
+.case-hero .case-top .eyebrow { margin-top: 0; }
+.amex-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 5px; border-radius: 999px; background: #eef5fc; color: #00509b; font-size: 13px; font-weight: 500; line-height: 1.45; white-space: nowrap; }
+.amex-pill img { border-radius: 6px; }
+.fate { display: flex; align-items: center; gap: 18px; margin-top: 28px; padding: 20px 24px; border: 1px solid var(--border); border-radius: 16px; background: #fff; line-height: 1.5; }
+.fate__logos { display: flex; flex: none; }
+.fate__logos img { border-radius: 12px; }
+.fate__logos img + img { margin-left: -8px; box-shadow: 0 0 0 3px #fff; }
+.fate b { display: block; font-weight: 600; color: var(--text-primary); }
+.fate p span { font-size: 14px; }
+@media (max-width: 640px) { .fate { gap: 14px; padding: 16px; } }
