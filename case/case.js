@@ -93,4 +93,39 @@
     }, { passive: true });
     paint(0);
   });
+
+  // 5. Color wheels put their harmony together when they scroll into view
+  const wheels = document.querySelectorAll('.wheel');
+  if (wheels.length && !reduce && 'IntersectionObserver' in window && 'animate' in Element.prototype) {
+    const ease = 'cubic-bezier(0.19, 1, 0.22, 1)';
+    const play = (el, frames, delay, duration) => el.animate(frames, { delay, duration, easing: ease, fill: 'backwards' });
+    const build = (svg) => {
+      const segs = [...svg.querySelectorAll('path:not(.wheel__line)')];
+      const used = segs.slice(0, 12).filter((p) => !p.hasAttribute('opacity'));
+      const tints = segs.slice(12); // monochromatic: lighter steps of one color
+      const lines = [...svg.querySelectorAll('.wheel__line')];
+      const dots = [...svg.querySelectorAll('circle')];
+      const joined = lines.length === 1 && dots.length > 1;
+      const gap = 170;
+      dots.forEach((c, i) => {
+        const x = 110 - c.getAttribute('cx'), y = 110 - c.getAttribute('cy');
+        play(c, [{ transform: `translate(${x}px, ${y}px)`, opacity: 0 }, { opacity: 1, offset: 0.25 }, { transform: 'none', opacity: 1 }], i * gap, 1300);
+      });
+      used.forEach((p, i) => play(p, [{ opacity: 0.18 }, { opacity: 1 }], dots.length ? i * gap + 260 : 0, 1100));
+      tints.forEach((p, i) => play(p, [{ opacity: 0 }, { opacity: p.getAttribute('opacity') }], 260 + i * gap, 1100));
+      lines.forEach((l, i) => {
+        l.setAttribute('pathLength', 1);
+        l.style.strokeDasharray = '1 1';
+        const a = play(l, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], joined ? dots.length * gap + 200 : i * gap, 1300);
+        a.onfinish = () => { l.style.strokeDasharray = ''; l.removeAttribute('pathLength'); };
+      });
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.remove('wheel--wait');
+      build(e.target);
+    }), { threshold: 0.7 });
+    wheels.forEach((w) => { w.classList.add('wheel--wait'); io.observe(w); });
+  }
 })();

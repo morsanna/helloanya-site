@@ -268,6 +268,8 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
 /* Color rules: harmonies on the color wheel and 60-30-10 */
 .wheel { display: block; }
 .wheel__line { fill: none; stroke: var(--text-primary); stroke-width: 2; stroke-linejoin: round; }
+.wheel--wait circle, .wheel--wait .wheel__line, .wheel--wait path:nth-of-type(n + 13) { opacity: 0; }
+.wheel--wait path:not([opacity]):not(.wheel__line) { opacity: .18; }
 .rules { display: grid; gap: 24px; padding: 40px; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
 .harmonies { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .harmony { padding: 24px 16px; border-radius: 16px; background: #fff; text-align: center; font-size: 14px; line-height: 1.45; }
