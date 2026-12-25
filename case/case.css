@@ -183,6 +183,11 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
 .screens--duo .screen--web img { margin: auto 0; }
 .screen--email img { width: auto; max-width: 100%; height: 420px; border-radius: 12px; }
 .plate { display: block; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
+.tipped { border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; overflow: hidden; }
+.tipped__in { position: relative; }
+.tipped img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
+.tip { position: absolute; padding: 7px 12px; border-radius: 8px; background: var(--text-primary); color: #fff; font-size: 13px; font-weight: 500; line-height: 1.35; white-space: nowrap; transform: translate(-50%, calc(-100% - 7px)); box-shadow: 0 4px 10px rgba(20, 24, 40, .16); }
+.tip::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: -4px; width: 10px; height: 10px; border-radius: 2px; background: inherit; transform: rotate(45deg); }
 .plate-fig { display: flex; flex-direction: column; gap: 12px; }
 .plate-fig figcaption { font-size: 14px; color: var(--text-secondary); }
 
@@ -191,6 +196,9 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
   .screens--three { grid-template-columns: minmax(0, 1fr); }
   .screens--two .screen { gap: 16px; padding: 20px 12px; }
   .screens--two .screen img { width: 78%; }
+  .tipped { overflow-x: auto; }
+  .tipped__in { width: 230%; }
+  .tip { padding: 5px 9px; font-size: 11px; }
   .screens--pair { grid-template-columns: minmax(0, 1fr); }
   .screens--pair figure:last-child { grid-column: auto; }
   .screen__pair { gap: 16px; }
