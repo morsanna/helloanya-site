@@ -177,7 +177,7 @@
   // 6. Color proportions: circles drift slowly, lean on the edge and on each other, never overlap
   const palettes = document.querySelectorAll('.palette');
   if (palettes.length && !reduce && 'IntersectionObserver' in window) {
-    const C = 279, soft = 14;
+    const C = 279, soft = 22, pace = 40;
     palettes.forEach((svg, n) => {
       const texts = [...svg.querySelectorAll('text')].map((el) => ({ el, x: +el.getAttribute('x'), y: +el.getAttribute('y') - 6 }));
       const circles = [...svg.querySelectorAll('circle')].slice(1);
@@ -185,37 +185,35 @@
       texts.forEach((t) => { // a word inside a circle travels with it, the others float on their own
         const home = bodies.find((b) => b.els[0].tagName === 'circle' && Math.hypot(b.x - t.x, b.y - t.y) < b.r);
         if (home) home.els.push(t.el);
-        else bodies.push({ x: t.x, y: t.y, r: 24, els: [t.el] });
+        else bodies.push({ x: t.x, y: t.y, r: 26, els: [t.el] });
       });
       bodies.forEach((b, i) => {
         const a = i * 2.4 + n; // different directions, same on every visit
-        Object.assign(b, { x0: b.x, y0: b.y, speed: b.r > 30 ? 13 : 10, turn: i * 1.7 + n });
+        Object.assign(b, { x0: b.x, y0: b.y, speed: b.r > 30 ? pace : pace * 0.8, turn: i * 1.9 + n });
         b.vx = Math.cos(a) * b.speed; b.vy = Math.sin(a) * b.speed;
       });
       const step = (dt, time) => {
-        const cushion = (b, nx, ny, gap) => { // slows the approach a little, so the touch stays light
-          if (gap < soft) { const f = 14 * (1 - Math.max(gap, 0) / soft) * dt; b.vx += nx * f; b.vy += ny * f; }
+        const k0 = 1.7 * pace * pace / soft;
+        const push = (b, nx, ny, gap, m) => { // a soft cushion: slow down, touch, glide away
+          if (gap >= soft) return;
+          const f = k0 * (1 - Math.max(gap, 0) / soft) * m * dt;
+          b.vx += nx * f; b.vy += ny * f;
         };
         for (let i = 0; i < bodies.length; i++) {
-          const b = bodies[i], d = Math.hypot(b.x - C, b.y - C) || 1, ex = (C - b.x) / d, ey = (C - b.y) / d, room = C - 4 - d - b.r;
-          cushion(b, ex, ey, room);
-          const into = b.vx * ex + b.vy * ey;
-          if (room <= 0 && into < 0) { b.vx -= 2 * into * ex; b.vy -= 2 * into * ey; }
+          const b = bodies[i], d = Math.hypot(b.x - C, b.y - C) || 1;
+          push(b, (C - b.x) / d, (C - b.y) / d, C - 5 - d - b.r, 1.3);
           for (let k = i + 1; k < bodies.length; k++) {
-            const o = bodies[k], dx = b.x - o.x, dy = b.y - o.y, l = Math.hypot(dx, dy) || 1, nx = dx / l, ny = dy / l, gap = l - b.r - o.r - 2;
-            const mb = b.r * b.r, mo = o.r * o.r;
-            cushion(b, nx, ny, gap + soft * mb / (mb + mo)); cushion(o, -nx, -ny, gap + soft * mo / (mb + mo));
-            const meet = (b.vx - o.vx) * nx + (b.vy - o.vy) * ny;
-            if (gap <= 0 && meet < 0) { // light bounce, the small circle gives way to the big one
-              const p = 2 * meet / (mb + mo);
-              b.vx -= p * mo * nx; b.vy -= p * mo * ny; o.vx += p * mb * nx; o.vy += p * mb * ny;
-            }
+            const o = bodies[k], dx = b.x - o.x, dy = b.y - o.y, l = Math.hypot(dx, dy) || 1, gap = l - b.r - o.r - 2;
+            const mb = b.r * b.r, mo = o.r * o.r; // the small one gives way to the big one
+            push(b, dx / l, dy / l, gap, 1.7 * mo / (mb + mo));
+            push(o, -dx / l, -dy / l, gap, 1.7 * mb / (mb + mo));
           }
         }
         bodies.forEach((b) => {
-          const w = Math.sin(time * 0.23 + b.turn) * 0.25 * dt; // a slight wander, so the path is never straight
+          const w = Math.sin(time * 0.5 + b.turn) * 0.5 * dt; // a slight wander, so the path is never straight
           [b.vx, b.vy] = [b.vx - b.vy * w, b.vy + b.vx * w];
-          const v = Math.hypot(b.vx, b.vy) || 1, k = 1 + (b.speed / v - 1) * Math.min(1, dt * 1.5);
+          const want = b.speed * Math.min(1, 0.15 + time / 1.5); // gentle start
+          const v = Math.hypot(b.vx, b.vy) || 1, k = 1 + (want / v - 1) * Math.min(1, dt * 1.8);
           b.vx *= k; b.vy *= k; b.x += b.vx * dt; b.y += b.vy * dt;
         });
         for (let r = 0; r < 12; r++) for (let i = 0; i < bodies.length; i++) { // safety net: no overlap, ever
@@ -235,7 +233,7 @@
       const tick = (t) => {
         const dt = last ? Math.min((t - last) / 1000, 0.04) : 0;
         last = t; time += dt;
-        if (dt) step(dt * Math.min(1, 0.1 + time / 2), time); // gentle start
+        if (dt) step(dt, time);
         bodies.forEach((b) => b.els.forEach((el) => el.setAttribute('transform', `translate(${(b.x - b.x0).toFixed(2)} ${(b.y - b.y0).toFixed(2)})`)));
         raf = requestAnimationFrame(tick);
       };
