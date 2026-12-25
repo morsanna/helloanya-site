@@ -113,6 +113,13 @@ main, footer, header { position: relative; z-index: 1; }
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Center and American Express, one line under the intro */
+.acquired { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; line-height: 1.5; }
+.acquired__part { display: inline-flex; align-items: center; gap: 10px; }
+.acquired img { border-radius: 7px; }
+.acquired b { font-weight: 600; }
+.acquired__arrow { color: var(--text-tertiary); }
+
 /* ---------- Work ---------- */
 .eyebrow-row {
   display: flex; justify-content: space-between; padding-bottom: 24px;
@@ -185,6 +192,14 @@ main, footer, header { position: relative; z-index: 1; }
   transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
 }
 .card:hover .soon { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(91, 61, 214, .18); }
+
+/* corner ribbon on the Center projects */
+.ribbon {
+  position: absolute; z-index: 2; right: -62px; top: 44px; width: 250px; padding: 7px 0; transform: rotate(45deg);
+  background: #006fcf; color: #fff; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.3;
+  box-shadow: 0 6px 16px rgba(0, 60, 120, .22); pointer-events: none;
+}
+.ribbon span { display: block; font-size: 11px; font-weight: 500; }
 
 /* ---------- About ---------- */
 .about { margin-top: 112px; padding-top: 100px; border-top: 1px solid var(--border); }
@@ -280,6 +295,9 @@ main, footer, header { position: relative; z-index: 1; }
   .hero__lead { font-size: 16px; }
   .hero__lead br { display: none; }
   .pill { font-size: 13px; }
+  .acquired { flex-direction: column; align-items: flex-start; }
+  .acquired__arrow { display: none; }
+  .ribbon { right: -68px; top: 34px; font-size: 12px; padding: 6px 0; }
   .card { border-radius: 24px; }
   /* phone: picture on top, one short line instead of description, meta and impact */
   .card { padding: 0; gap: 0; }
