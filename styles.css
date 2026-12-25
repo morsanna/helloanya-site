@@ -269,6 +269,7 @@ main, footer, header { position: relative; z-index: 1; }
   .card__title { font-size: 36px; }
   .card__visual { min-height: 300px; }
   .card__visual--lavender { min-height: 0; aspect-ratio: 998 / 884; }
+  .card__visual--full { aspect-ratio: 998 / 928; }
   .visual__img { height: auto; }
   .about__grid { flex-direction: column; }
   .about__copy { width: 100%; }
