@@ -303,7 +303,15 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
   .ratio__c { padding-block: 8px !important; }
 }
 
-/* Note with a pill: My impact, My decision */
-.note { max-width: 760px; margin-top: 24px; padding: 20px 24px 22px; border-radius: 16px; background: #f4f1ff; }
-.note__pill { display: inline-block; margin-bottom: 12px; padding: 7px 12px; border-radius: 999px; background: #fff; color: #5f3df0; font-size: 14px; line-height: 1; font-weight: 500; }
-.note p { margin: 0; color: var(--text-primary); }
+/* Note with pills: My impact, Problem and My decision */
+.note { max-width: 760px; margin-top: 24px; padding: 0 24px; border-radius: 16px; background: #f5f5f5; }
+.note__row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: start; padding: 22px 0; }
+.note__row + .note__row { border-top: 1px solid #e0e0e5; }
+.note__pill { justify-self: start; padding: 7px 12px; border-radius: 999px; background: #e3e3e8; color: #4d545b; font-size: 14px; line-height: 1; font-weight: 500; white-space: nowrap; }
+.note__pill--mine { background: var(--text-primary); color: #fff; }
+.note .note__row p { margin: 0; color: #5f666d; text-wrap: pretty; }
+.note .note__pill--mine + p { color: var(--text-primary); }
+@media (max-width: 640px) {
+  .note { padding: 0 20px; }
+  .note__row { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }
+}
