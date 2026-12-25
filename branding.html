@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=9a26a2c4">
-<link rel="stylesheet" href="case/case.css?v=e1786061">
+<link rel="stylesheet" href="case/case.css?v=27ece7c5">
 <link rel="stylesheet" href="case/more.css?v=f0117dc9">
 </head>
 <body class="case-page case-branding">
@@ -169,9 +169,16 @@
     <div class="process features">
       <div class="reveal">
         <div class="process__text"><h3>Lead with blue, not green</h3><p>Green was in the brand palette and I tried it on the card. But green already means “success” in the product, so the Active label got lost. I chose two blues from the same palette: Denim for physical cards and Water for virtual ones. Together they gave the product what it was missing: an analogous color harmony.</p></div>
-        <div class="screens screens--pair">
-          <figure><div class="screen"><img src="case/img/branding/opt-green.webp?v=bd717e73" width="1125" height="2436" alt="A green card with a green Active label" loading="lazy"><p class="screen__tag">Exploration</p></div><figcaption>Green: the status label blends in.</figcaption></figure>
-          <figure><div class="screen"><div class="screen__pair"><img src="case/img/branding/home.webp?v=9fedd158" width="1125" height="2436" alt="A dark blue physical card" loading="lazy"><img src="case/img/branding/virtual.webp?v=a3c56caf" width="1125" height="2436" alt="A light blue virtual card" loading="lazy"></div><p class="screen__tag screen__tag--mine">Final design</p></div><figcaption>Denim #0E4C80 for the physical card, Water #CBE3F5 for the virtual one.</figcaption></figure>
+        <div class="switch">
+          <div class="tabs" role="tablist" aria-label="Color: exploration and final design">
+            <span class="tabs__indicator" aria-hidden="true"></span>
+            <button type="button" class="tab is-active" role="tab" aria-selected="true" data-panel="color-exploration">Exploration</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-panel="color-final">Final design</button>
+          </div>
+          <div class="panels">
+            <div class="panel is-active" id="color-exploration"><div class="switch__row"><figure><img src="case/img/branding/opt-green.webp?v=8886acaf" width="1125" height="2436" alt="A green card with a green Active label" loading="lazy"><figcaption>Green: the status gets lost</figcaption></figure><figure><img src="case/img/branding/opt-lime.webp?v=64162060" width="1125" height="2436" alt="A navy card next to a light green card, with light green icons" loading="lazy"><figcaption>Light green next to navy</figcaption></figure><figure><img src="case/img/branding/opt-river.webp?v=5bf4ecfe" width="1125" height="2436" alt="A dark navy card" loading="lazy"><figcaption>River: a darker blue</figcaption></figure></div></div>
+            <div class="panel" id="color-final"><div class="switch__row"><figure><img src="case/img/branding/home.webp?v=9fedd158" width="1125" height="2436" alt="A dark blue physical card" loading="lazy"><figcaption>Denim: physical card</figcaption></figure><figure><img src="case/img/branding/virtual.webp?v=a3c56caf" width="1125" height="2436" alt="A light blue virtual card" loading="lazy"><figcaption>Water: virtual card</figcaption></figure></div></div>
+          </div>
         </div>
         <div class="harmony-ba">
           <figure><svg class="wheel" viewBox="6 6 208 208" role="img" aria-label="Color wheel, before: a single navy"><path d="M84.5 9.2A104 104 0 0 1 135.5 9.2L126.7 44.1A68 68 0 0 0 93.3 44.1Z" fill="#f2dc4a" opacity=".18"/><path d="M138.3 9.9A104 104 0 0 1 182.5 35.4L157.4 61.3A68 68 0 0 0 128.5 44.6Z" fill="#e8b43d" opacity=".18"/><path d="M184.6 37.5A104 104 0 0 1 210.1 81.7L175.4 91.5A68 68 0 0 0 158.7 62.6Z" fill="#dc802f" opacity=".18"/><path d="M210.8 84.5A104 104 0 0 1 210.8 135.5L175.9 126.7A68 68 0 0 0 175.9 93.3Z" fill="#cd5529" opacity=".18"/><path d="M210.1 138.3A104 104 0 0 1 184.6 182.5L158.7 157.4A68 68 0 0 0 175.4 128.5Z" fill="#cf3a4a" opacity=".18"/><path d="M182.5 184.6A104 104 0 0 1 138.3 210.1L128.5 175.4A68 68 0 0 0 157.4 158.7Z" fill="#b1277a" opacity=".18"/><path d="M135.5 210.8A104 104 0 0 1 84.5 210.8L93.3 175.9A68 68 0 0 0 126.7 175.9Z" fill="#65287b" opacity=".18"/><path d="M81.7 210.1A104 104 0 0 1 37.5 184.6L62.6 158.7A68 68 0 0 0 91.5 175.4Z" fill="#001c3d"/><path d="M35.4 182.5A104 104 0 0 1 9.9 138.3L44.6 128.5A68 68 0 0 0 61.3 157.4Z" fill="#3074b8" opacity=".18"/><path d="M9.2 135.5A104 104 0 0 1 9.2 84.5L44.1 93.3A68 68 0 0 0 44.1 126.7Z" fill="#43939e" opacity=".18"/><path d="M9.9 81.7A104 104 0 0 1 35.4 37.5L61.3 62.6A68 68 0 0 0 44.6 91.5Z" fill="#3f8f48" opacity=".18"/><path d="M37.5 35.4A104 104 0 0 1 81.7 9.9L91.5 44.6A68 68 0 0 0 62.6 61.3Z" fill="#9cc24b" opacity=".18"/><circle cx="83.0" cy="156.8" r="9" fill="#001c3d"/></svg><figcaption><b>Before: no harmony</b>A single navy with nothing to pair it with.</figcaption></figure>
