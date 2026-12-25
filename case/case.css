@@ -315,3 +315,13 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
   .note { padding: 0 20px; }
   .note__row { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }
 }
+.note + p { margin-top: 24px; }
+
+/* Problem and My decision inside a key decision card */
+.decision__part { padding-top: 16px; }
+.decision__part + .decision__part { margin-top: 16px; border-top: 1px solid var(--border); }
+.decision__part .note__pill { display: inline-block; margin-bottom: 12px; }
+.decision__part .note__pill--mine + p { color: var(--text-primary); }
+@media (min-width: 821px) {
+  .decision--pair { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
+}
