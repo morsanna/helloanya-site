@@ -167,3 +167,16 @@
 @media (min-width: 821px) {
   .decision--pair { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
 }
+
+/* Problem and My impact side by side at the top of a case */
+.brief { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 32px; padding: 28px 0; border-radius: 16px; background: #f5f5f5; }
+.brief__part { padding: 0 32px; }
+.brief__part + .brief__part { border-left: 1px solid #e0e0e5; }
+.brief .note__pill { display: inline-block; margin-bottom: 14px; }
+.brief p { margin: 0; font-size: 16px; line-height: 1.6; color: #5f666d; text-wrap: pretty; }
+.brief .note__pill--mine + p { color: var(--text-primary); }
+@media (max-width: 760px) {
+  .brief { grid-template-columns: 1fr; margin-top: 24px; padding: 0 20px; }
+  .brief__part { padding: 20px 0; }
+  .brief__part + .brief__part { border-left: 0; border-top: 1px solid #e0e0e5; }
+}
