@@ -2,7 +2,13 @@
 .showcase--gt { background: #f32612; }
 .showcase--gt .showcase__web { box-shadow: 0 18px 40px rgba(60, 10, 0, .22); }
 .gt-sub { margin-top: 72px; }
-.gt-sub h3 { margin-bottom: 10px; font-size: 18px; font-weight: 600; line-height: 1.3; }
+
+/* before and after: seven pairs, the last one shows phones */
+.gt-ba .tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.gt-ba .tab { flex: none; }
+.gt-phone { position: relative; aspect-ratio: 1280 / 736; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
+.compare .gt-phone img { position: absolute; left: 50%; top: 4%; width: auto; height: 92%; transform: translateX(-50%); aspect-ratio: 691 / 1498; object-fit: cover; object-position: top; border: 0; border-radius: 14% / 6.47%; box-shadow: 0 12px 32px rgba(20, 24, 40, .12), 0 2px 5px rgba(20, 24, 40, .05); }
+.gt-ba + .panels .panel { align-content: start; }
 
 /* pictures of one thing in different states lie on top of each other and take turns */
 .gt-states { display: grid; }
@@ -72,7 +78,7 @@
 @keyframes gt-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes gt-pop { from { opacity: 0; transform: translateY(calc(36 * var(--u))) scale(.94); } }
 
-/* art direction: text of a block, then the prompt word by word, then the picture comes into focus */
+/* art direction: text of a block, then the prompt word by word, then the picture is made */
 .gt-art { padding: 24px; border: 1px solid var(--border); border-radius: 24px; background: #f5f5f5; }
 .gt-art__stage { display: grid; }
 .gt-ex { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: auto 1fr; gap: 16px; opacity: 0; visibility: hidden; }
@@ -83,9 +89,15 @@
 .gt-ex__prompt { color: var(--text-primary); }
 .gt-ex__prompt span[style] { opacity: 0; }
 .gt-ex.is-on .gt-ex__prompt span[style] { opacity: 1; transition: opacity .12s linear calc(.5s + var(--i) * 45ms); }
-.gt-ex__pic { grid-column: 2; grid-row: 1 / 3; display: grid; place-items: center; overflow: hidden; border-radius: 16px; }
-.gt-ex__pic img { display: block; width: 100%; height: auto; opacity: .12; filter: blur(34px) saturate(.6); transform: scale(1.06); }
-.gt-ex.is-on .gt-ex__pic img { opacity: 1; filter: none; transform: none; transition: opacity 1s ease, filter 1.3s ease, transform 1.5s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(.6s + var(--n) * 45ms); }
+.gt-ex__pic { position: relative; grid-column: 2; grid-row: 1 / 3; min-height: 440px; overflow: hidden; border-radius: 16px; background: #fff; }
+.gt-ex__pic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the way ChatGPT shows it: a field of breathing dots, then the picture appears from top to bottom behind a soft edge */
+.gt-ex__pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+.gt-ex__status { position: absolute; left: 24px; top: 20px; font-size: 16px; line-height: 1.5; opacity: 0; color: transparent; background: linear-gradient(100deg, #8a8a90 38%, #d9d9de 50%, #8a8a90 62%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; animation: gt-shine 1.8s linear infinite; transition: opacity .3s ease; }
+.gt-art.is-live .gt-ex__pic img { opacity: 0; }
+.gt-ex.is-making canvas, .gt-ex.is-making .gt-ex__status { opacity: 1; }
+.gt-art.is-live .gt-ex.is-done .gt-ex__pic img { opacity: 1; z-index: 1; -webkit-mask: linear-gradient(#000 0 60%, transparent 100%) 0 0 / 100% 250% no-repeat; mask: linear-gradient(#000 0 60%, transparent 100%) 0 0 / 100% 250% no-repeat; animation: gt-develop 2.6s cubic-bezier(.45, .05, .3, 1) both; }
+@keyframes gt-develop { from { -webkit-mask-position: 0 170%; mask-position: 0 170%; filter: blur(22px) saturate(.7); } 70% { filter: blur(5px); } to { -webkit-mask-position: 0 0; mask-position: 0 0; filter: none; } }
 .gt-art__nav { display: flex; gap: 12px; margin-top: 16px; }
 .gt-art__nav button { position: relative; flex: 1; padding: 0; border: 0; border-radius: 12px; background: none; overflow: hidden; cursor: pointer; opacity: .45; transition: opacity .3s ease; }
 .gt-art__nav button:hover, .gt-art__nav button.is-on { opacity: 1; }
@@ -151,10 +163,11 @@
   .gt-search__set > :nth-child(3) { --c: 0 !important; --r: 1 !important; } .gt-search__set > :nth-child(4) { --c: 1 !important; --r: 1 !important; }
   .gt-search__set > :nth-child(5) { --c: 0 !important; --r: 2 !important; } .gt-search__set > :nth-child(6) { --c: 1 !important; --r: 2 !important; }
   .gt-search .gt-search__set--none img { top: calc(560 * var(--u)); width: calc(700 * var(--u)); margin-left: calc(-350 * var(--u)); }
+  .gt-phone { aspect-ratio: 1; }
   .gt-art { padding: 12px; border-radius: 16px; }
   .gt-ex { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 12px; align-content: start; }
   .gt-ex__text, .gt-ex__prompt { padding: 16px; }
-  .gt-ex__pic { grid-column: 1; grid-row: auto; }
+  .gt-ex__pic { grid-column: 1; grid-row: auto; min-height: 0; aspect-ratio: 1; align-self: start; }
   .gt-art__nav { gap: 6px; }
   .gt-art__nav img { height: 44px; }
   .gt-kit { height: 560px; }

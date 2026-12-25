@@ -34,25 +34,81 @@
     whileVisible(wall, () => { wall.classList.add('is-on'); run('running'); }, () => run('paused'), 0.2);
   });
 
-  // art direction: one example after another; a click on a small picture opens its example
+  // before and after: on a phone the chosen tab slides into view
+  document.querySelectorAll('.gt-ba .tab').forEach((tab) => tab.addEventListener('click', () => {
+    const row = tab.parentElement;
+    row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+  }));
+
+  // the field of dots ChatGPT shows while it draws: two soft spots of light take turns and make the dots near them grow
+  const dotField = (canvas) => {
+    const pen = canvas.getContext('2d');
+    let frame = 0;
+    const spot = (t, turn) => {
+      const life = t / 3.4 + turn / 2;
+      const n = Math.floor(life);
+      const part = life - n;
+      const angle = (n * 2 + turn) * 2.4;
+      return { x: 0.5 + Math.cos(angle + part * 0.9) * 0.32, y: 0.5 + Math.sin(angle * 1.3 + part * 0.9) * 0.3, power: Math.sin(part * Math.PI) ** 2 };
+    };
+    const draw = (now) => {
+      const { clientWidth: w, clientHeight: h } = canvas;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(w * scale)) canvas.width = Math.round(w * scale);
+      if (canvas.height !== Math.round(h * scale)) canvas.height = Math.round(h * scale);
+      pen.setTransform(scale, 0, 0, scale, 0, 0);
+      pen.clearRect(0, 0, w, h);
+      const spots = [spot(now / 1000, 0), spot(now / 1000, 1)];
+      const reach = Math.max(w, h) * 0.34;
+      const gap = 15;
+      for (let y = 72; y < h - 14; y += gap) {
+        for (let x = 27; x < w - 20; x += gap) {
+          const light = Math.min(1, spots.reduce((sum, s) => sum + s.power * Math.exp(-2.6 * ((x - s.x * w) ** 2 + (y - s.y * h) ** 2) / reach ** 2), 0));
+          pen.globalAlpha = 0.16 + light * 0.62;
+          pen.beginPath();
+          pen.arc(x, y, 1.1 + light * 2.5, 0, 7);
+          pen.fill();
+        }
+      }
+      frame = requestAnimationFrame(draw);
+    };
+    return {
+      start() { cancelAnimationFrame(frame); pen.fillStyle = '#6e6e78'; frame = requestAnimationFrame(draw); },
+      stop() { cancelAnimationFrame(frame); },
+    };
+  };
+
+  // art direction: the prompt is typed, the picture is made, then the next example; a click on a small picture opens its example
   const art = document.getElementById('gt-art');
   if (art) {
     const examples = [...art.querySelectorAll('.gt-ex')];
     const buttons = [...art.querySelectorAll('.gt-art__nav button')];
+    const fields = examples.map((example) => dotField(example.querySelector('canvas')));
     let at = 0;
-    let timer = 0;
+    let timers = [];
     let onScreen = false;
+    const clear = () => { timers.forEach(clearTimeout); timers = []; fields.forEach((field) => field.stop()); };
     const show = (i) => {
       at = i;
+      clear();
       [examples, buttons].forEach((list) => list.forEach((el, k) => el.classList.toggle('is-on', k === i)));
-      clearTimeout(timer);
-      const words = Number(examples[i].style.getPropertyValue('--n'));
-      if (onScreen && !still) timer = setTimeout(() => show((at + 1) % examples.length), 2100 + words * 45 + 2600);
+      examples.forEach((example) => example.classList.remove('is-making', 'is-done'));
+      if (!onScreen || still) return;
+      const example = examples[i];
+      const status = example.querySelector('.gt-ex__status');
+      const typed = 500 + Number(example.style.getPropertyValue('--n')) * 45;
+      const later = (ms, step) => timers.push(setTimeout(step, ms));
+      later(typed, () => { status.textContent = 'Creating image'; example.classList.add('is-making'); fields[i].start(); });
+      later(typed + 2000, () => { status.textContent = 'Adding final touches'; });
+      later(typed + 3300, () => example.classList.add('is-done'));
+      later(typed + 5900, () => { example.classList.remove('is-making'); fields[i].stop(); });
+      later(typed + 8900, () => show((at + 1) % examples.length));
     };
     buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
     if (!still) {
+      art.classList.add('is-live');
       examples[0].classList.remove('is-on');
-      whileVisible(art, () => { onScreen = true; show(at); }, () => { onScreen = false; clearTimeout(timer); }, 0.3);
+      whileVisible(art, () => { onScreen = true; show(at); }, () => { onScreen = false; clear(); }, 0.3);
     }
   }
 

@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=50766b7e">
 <link rel="stylesheet" href="case/case.css?v=b64cb3e8">
-<link rel="stylesheet" href="case/grandtrade.css?v=955d01b7">
+<link rel="stylesheet" href="case/grandtrade.css?v=7c847f19">
 <link rel="stylesheet" href="case/more.css?v=f0117dc9">
 </head>
 <body class="case-page">
@@ -73,22 +73,47 @@
   </section>
 
   <section class="case-section reveal">
-    <div class="ba__head">
+    <div class="ba__head gt-ba">
       <h2 class="section-label">Before &amp; after</h2>
       <div class="tabs" role="tablist">
         <span class="tabs__indicator" aria-hidden="true"></span>
         <button class="tab is-active" role="tab" aria-selected="true" data-panel="p-first">First screen</button>
         <button class="tab" role="tab" aria-selected="false" data-panel="p-cats">Categories</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-map">Countries</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-num">Numbers</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-adv">Advantages</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-con">Contacts</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-mob">Mobile</button>
       </div>
     </div>
     <div class="panels">
     <div class="panel compare compare--two is-active" id="p-first">
-      <figure><span class="compare__tag">Before, 2024</span><img src="case/img/grandtrade/old-1.webp?v=9fdff196" width="1280" height="736" alt="Old Grandtrade website: a photo of a port with a long text about the company"><figcaption>A long text about the company on top of a stock photo</figcaption></figure>
+      <figure><span class="compare__tag">Before, 2024</span><img src="case/img/grandtrade/old-1.webp?v=ffbc3e11" width="1280" height="736" alt="Old first screen: a photo of a port with a long text about the company"><figcaption>A long text about the company on top of a stock photo</figcaption></figure>
       <figure><span class="compare__tag compare__tag--final">After</span><img src="case/img/grandtrade/new-1.webp?v=ba27c4db" width="1920" height="1104" alt="New first screen: one short promise, one number and a button"><figcaption>One promise, one fact and one button</figcaption></figure>
     </div>
     <div class="panel compare compare--two" id="p-cats">
-      <figure><span class="compare__tag">Before, 2024</span><img src="case/img/grandtrade/old-2.webp?v=76542d0f" width="1280" height="736" alt="Old categories: four columns of plain text"><figcaption>More than twenty products in four lists that lead nowhere</figcaption></figure>
+      <figure><span class="compare__tag">Before, 2024</span><img src="case/img/grandtrade/old-2.webp?v=080bfd44" width="1280" height="736" alt="Old categories: lists of plain text"><figcaption>More than twenty products in four lists that lead nowhere</figcaption></figure>
       <figure><span class="compare__tag compare__tag--final">After</span><img src="case/img/grandtrade/new-2.webp?v=a0a37750" width="1920" height="1104" alt="New categories: six large cards with icons"><figcaption>Six categories, each with its own page</figcaption></figure>
+    </div>
+    <div class="panel compare compare--two" id="p-map">
+      <figure><span class="compare__tag">Before, 2024</span><img src="case/img/grandtrade/old-map.webp?v=00057888" width="1280" height="736" alt="Old suppliers section: a list of 46 countries with flags"><figcaption>Forty-six countries in a list, with no word on what comes from where</figcaption></figure>
+      <figure><span class="compare__tag compare__tag--final">After</span><img src="case/img/grandtrade/new-map.webp?v=fc2f25d5" width="1920" height="1104" alt="New map of the world made of dots, with regions in red"><figcaption>A map that shows what comes from each region</figcaption></figure>
+    </div>
+    <div class="panel compare compare--two" id="p-num">
+      <figure><span class="compare__tag">Before, 2024</span><img src="case/img/grandtrade/old-num.webp?v=495619ba" width="1280" height="736" alt="Old numbers section: eight numbers of the same size"><figcaption>Eight numbers of the same size, so none of them stays in memory</figcaption></figure>
+      <figure><span class="compare__tag compare__tag--final">After</span><img src="case/img/grandtrade/new-num.webp?v=29760d71" width="1920" height="1104" alt="New numbers section: one fact with drawings of bananas"><figcaption>One fact at a time, with a picture that helps to remember it</figcaption></figure>
+    </div>
+    <div class="panel compare compare--two" id="p-adv">
+      <figure><span class="compare__tag">Before, 2024</span><img src="case/img/grandtrade/old-adv.webp?v=959a3833" width="1280" height="736" alt="Old advantages: a list of five points over a photo of the Earth"><figcaption>Five general points over a photo of the Earth</figcaption></figure>
+      <figure><span class="compare__tag compare__tag--final">After</span><img src="case/img/grandtrade/new-adv.webp?v=f3b3e4a5" width="1920" height="1104" alt="New section How we work: three cards with icons"><figcaption>Three short cards about how the company works</figcaption></figure>
+    </div>
+    <div class="panel compare compare--two" id="p-con">
+      <figure><span class="compare__tag">Before, 2024</span><img src="case/img/grandtrade/old-con.webp?v=ae81b137" width="1280" height="736" alt="Old contacts: nine email addresses in a grid"><figcaption>Nine email addresses in a grid, all with the same weight</figcaption></figure>
+      <figure><span class="compare__tag compare__tag--final">After</span><img src="case/img/grandtrade/new-con.webp?v=c57f39a8" width="1920" height="1104" alt="New contacts: three email addresses and a phone number"><figcaption>Three addresses and a phone number, one under another</figcaption></figure>
+    </div>
+    <div class="panel compare compare--two gt-phones" id="p-mob">
+      <figure><span class="compare__tag">Before, 2024</span><div class="gt-phone"><img src="case/img/grandtrade/old-m.webp?v=efb32c1e" width="691" height="1498" alt="Old website on a phone: text fills the whole screen"></div><figcaption>The desktop text squeezed into a phone</figcaption></figure>
+      <figure><span class="compare__tag compare__tag--final">After</span><div class="gt-phone"><img src="case/img/grandtrade/m-home.webp?v=599796c1" width="720" height="1561" alt="New website on a phone: a short promise and a button"></div><figcaption>A screen designed for the phone</figcaption></figure>
     </div>
     </div>
   </section>
@@ -129,30 +154,30 @@
         <article class="gt-ex is-on" style="--n:39">
           <div class="gt-ex__text"><span class="note__pill">Text of the block</span><p><b>We resolve issues in China quickly</b></p><p>Our team is based in China and speaks the language, which speeds things up.</p></div>
           <div class="gt-ex__prompt"><span class="note__pill note__pill--mine">My prompt</span><p><span style="--i:0">Two</span> <span style="--i:1">or</span> <span style="--i:2">three</span> <span style="--i:3">views</span> <span style="--i:4">of</span> <span style="--i:5">Guangzhou.</span> <span style="--i:6">It</span> <span style="--i:7">can</span> <span style="--i:8">follow</span> <span style="--i:9">the</span> <span style="--i:10">style</span> <span style="--i:11">of</span> <span style="--i:12">this</span> <span style="--i:13">photo</span> <span style="--i:14">with</span> <span style="--i:15">the</span> <span style="--i:16">red</span> <span style="--i:17">road,</span> <span style="--i:18">or</span> <span style="--i:19">just</span> <span style="--i:20">be</span> <span style="--i:21">a</span> <span style="--i:22">normal</span> <span style="--i:23">photo.</span> <span style="--i:24">The</span> <span style="--i:25">main</span> <span style="--i:26">thing</span> <span style="--i:27">is</span> <span style="--i:28">that</span> <span style="--i:29">the</span> <span style="--i:30">images</span> <span style="--i:31">are</span> <span style="--i:32">our</span> <span style="--i:33">own,</span> <span style="--i:34">not</span> <span style="--i:35">downloaded</span> <span style="--i:36">from</span> <span style="--i:37">the</span> <span style="--i:38">internet.</span></p></div>
-          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-china.webp?v=bc4f3a95" width="1035" height="630" alt="Aerial view of Guangzhou at sunset with a glowing red road" loading="lazy"></div>
+          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-china.webp?v=370d69c5" width="1035" height="630" alt="Aerial view of Guangzhou at sunset with a glowing red road" loading="lazy"><canvas aria-hidden="true"></canvas><span class="gt-ex__status" aria-hidden="true"></span></div>
         </article>
         <article class="gt-ex" style="--n:49">
           <div class="gt-ex__text"><span class="note__pill">Text of the block</span><p><b>We develop unique products</b></p><p>We suggest formats, develop characters, identity and product design, and then produce it all.</p></div>
           <div class="gt-ex__prompt"><span class="note__pill note__pill--mine">My prompt</span><p><span style="--i:0">Top-down</span> <span style="--i:1">view</span> <span style="--i:2">of</span> <span style="--i:3">a</span> <span style="--i:4">light</span> <span style="--i:5">wooden</span> <span style="--i:6">table.</span> <span style="--i:7">On</span> <span style="--i:8">it:</span> <span style="--i:9">a</span> <span style="--i:10">fluffy</span> <span style="--i:11">purple</span> <span style="--i:12">diary,</span> <span style="--i:13">a</span> <span style="--i:14">keyring,</span> <span style="--i:15">a</span> <span style="--i:16">pen</span> <span style="--i:17">or</span> <span style="--i:18">two,</span> <span style="--i:19">a</span> <span style="--i:20">pink</span> <span style="--i:21">pencil</span> <span style="--i:22">with</span> <span style="--i:23">a</span> <span style="--i:24">pompom</span> <span style="--i:25">on</span> <span style="--i:26">the</span> <span style="--i:27">end,</span> <span style="--i:28">a</span> <span style="--i:29">pink</span> <span style="--i:30">glue</span> <span style="--i:31">stick</span> <span style="--i:32">with</span> <span style="--i:33">a</span> <span style="--i:34">flower.</span> <span style="--i:35">One</span> <span style="--i:36">version</span> <span style="--i:37">where</span> <span style="--i:38">they</span> <span style="--i:39">lie</span> <span style="--i:40">randomly,</span> <span style="--i:41">one</span> <span style="--i:42">where</span> <span style="--i:43">they</span> <span style="--i:44">are</span> <span style="--i:45">neatly</span> <span style="--i:46">side</span> <span style="--i:47">by</span> <span style="--i:48">side.</span></p></div>
-          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-desk.webp?v=32b5ab86" width="1035" height="630" alt="Purple fluffy diary, pens, keyring and glue stick on a wooden table" loading="lazy"></div>
+          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-desk.webp?v=2dc1aa6c" width="1035" height="630" alt="Purple fluffy diary, pens, keyring and glue stick on a wooden table" loading="lazy"><canvas aria-hidden="true"></canvas><span class="gt-ex__status" aria-hidden="true"></span></div>
         </article>
         <article class="gt-ex" style="--n:16">
           <div class="gt-ex__text"><span class="note__pill">Text of the block</span><p><b>We get the best prices through volume</b></p><p>Grandtrade is one of the largest importers, so suppliers give us favorable terms.</p></div>
           <div class="gt-ex__prompt"><span class="note__pill note__pill--mine">My prompt</span><p><span style="--i:0">Like</span> <span style="--i:1">in</span> <span style="--i:2">the</span> <span style="--i:3">reference</span> <span style="--i:4">on</span> <span style="--i:5">the</span> <span style="--i:6">left:</span> <span style="--i:7">people</span> <span style="--i:8">in</span> <span style="--i:9">an</span> <span style="--i:10">office</span> <span style="--i:11">space</span> <span style="--i:12">having</span> <span style="--i:13">negotiations.</span> <span style="--i:14">Horizontal</span> <span style="--i:15">format.</span></p></div>
-          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-talks.webp?v=c7c76a52" width="1035" height="630" alt="People negotiating in an office at sunset, a red line of light on the floor" loading="lazy"></div>
+          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-talks.webp?v=59ffaa32" width="1035" height="630" alt="People negotiating in an office at sunset, a red line of light on the floor" loading="lazy"><canvas aria-hidden="true"></canvas><span class="gt-ex__status" aria-hidden="true"></span></div>
         </article>
         <article class="gt-ex" style="--n:37">
           <div class="gt-ex__text"><span class="note__pill">Text of the block</span><p><b>We store and regularly restock</b></p><p>We use our clients’ sales statistics and forecasts to keep the products that chains always buy.</p></div>
           <div class="gt-ex__prompt"><span class="note__pill note__pill--mine">My prompt</span><p><span style="--i:0">A</span> <span style="--i:1">warehouse</span> <span style="--i:2">more</span> <span style="--i:3">or</span> <span style="--i:4">less</span> <span style="--i:5">like</span> <span style="--i:6">in</span> <span style="--i:7">the</span> <span style="--i:8">photo,</span> <span style="--i:9">but</span> <span style="--i:10">with</span> <span style="--i:11">no</span> <span style="--i:12">boxes</span> <span style="--i:13">in</span> <span style="--i:14">the</span> <span style="--i:15">middle.</span> <span style="--i:16">A</span> <span style="--i:17">person</span> <span style="--i:18">is</span> <span style="--i:19">driving</span> <span style="--i:20">a</span> <span style="--i:21">forklift.</span> <span style="--i:22">One</span> <span style="--i:23">view</span> <span style="--i:24">from</span> <span style="--i:25">the</span> <span style="--i:26">side,</span> <span style="--i:27">across</span> <span style="--i:28">the</span> <span style="--i:29">racks,</span> <span style="--i:30">and</span> <span style="--i:31">one</span> <span style="--i:32">from</span> <span style="--i:33">behind,</span> <span style="--i:34">along</span> <span style="--i:35">the</span> <span style="--i:36">racks.</span></p></div>
-          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-warehouse.webp?v=ccf1c950" width="1035" height="630" alt="Forklift in a bright warehouse" loading="lazy"></div>
+          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-warehouse.webp?v=b04fb220" width="1035" height="630" alt="Forklift in a bright warehouse" loading="lazy"><canvas aria-hidden="true"></canvas><span class="gt-ex__status" aria-hidden="true"></span></div>
         </article>
         <article class="gt-ex" style="--n:35">
           <div class="gt-ex__text"><span class="note__pill">Text of the block</span><p><b>We inspect goods on site</b></p><p>We care about stable products, transparent processes and international standards.</p></div>
           <div class="gt-ex__prompt"><span class="note__pill note__pill--mine">My prompt</span><p><span style="--i:0">A</span> <span style="--i:1">warehouse</span> <span style="--i:2">worker</span> <span style="--i:3">in</span> <span style="--i:4">uniform</span> <span style="--i:5">stands</span> <span style="--i:6">at</span> <span style="--i:7">a</span> <span style="--i:8">table</span> <span style="--i:9">with</span> <span style="--i:10">boxes.</span> <span style="--i:11">He</span> <span style="--i:12">looks</span> <span style="--i:13">into</span> <span style="--i:14">an</span> <span style="--i:15">open</span> <span style="--i:16">box,</span> <span style="--i:17">his</span> <span style="--i:18">hands</span> <span style="--i:19">are</span> <span style="--i:20">inside</span> <span style="--i:21">it,</span> <span style="--i:22">he</span> <span style="--i:23">is</span> <span style="--i:24">checking</span> <span style="--i:25">something.</span> <span style="--i:26">The</span> <span style="--i:27">warehouse</span> <span style="--i:28">is</span> <span style="--i:29">in</span> <span style="--i:30">the</span> <span style="--i:31">background,</span> <span style="--i:32">maybe</span> <span style="--i:33">slightly</span> <span style="--i:34">blurred.</span></p></div>
-          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-check.webp?v=af0ed7c0" width="884" height="630" alt="Warehouse worker checking an open box" loading="lazy"></div>
+          <div class="gt-ex__pic"><img src="case/img/grandtrade/ad-check.webp?v=d2acb825" width="884" height="630" alt="Warehouse worker checking an open box" loading="lazy"><canvas aria-hidden="true"></canvas><span class="gt-ex__status" aria-hidden="true"></span></div>
         </article>
       </div>
-      <div class="gt-art__nav"><button type="button" class="is-on" aria-label="China office"><img src="case/img/grandtrade/ad-china.webp?v=bc4f3a95" width="1035" height="630" alt="" loading="lazy"></button><button type="button" class="" aria-label="Unique products"><img src="case/img/grandtrade/ad-desk.webp?v=32b5ab86" width="1035" height="630" alt="" loading="lazy"></button><button type="button" class="" aria-label="Prices"><img src="case/img/grandtrade/ad-talks.webp?v=c7c76a52" width="1035" height="630" alt="" loading="lazy"></button><button type="button" class="" aria-label="Stock"><img src="case/img/grandtrade/ad-warehouse.webp?v=ccf1c950" width="1035" height="630" alt="" loading="lazy"></button><button type="button" class="" aria-label="Inspection"><img src="case/img/grandtrade/ad-check.webp?v=af0ed7c0" width="884" height="630" alt="" loading="lazy"></button></div>
+      <div class="gt-art__nav"><button type="button" class="is-on" aria-label="China office"><img src="case/img/grandtrade/ad-china.webp?v=370d69c5" width="1035" height="630" alt="" loading="lazy"></button><button type="button" class="" aria-label="Unique products"><img src="case/img/grandtrade/ad-desk.webp?v=2dc1aa6c" width="1035" height="630" alt="" loading="lazy"></button><button type="button" class="" aria-label="Prices"><img src="case/img/grandtrade/ad-talks.webp?v=59ffaa32" width="1035" height="630" alt="" loading="lazy"></button><button type="button" class="" aria-label="Stock"><img src="case/img/grandtrade/ad-warehouse.webp?v=b04fb220" width="1035" height="630" alt="" loading="lazy"></button><button type="button" class="" aria-label="Inspection"><img src="case/img/grandtrade/ad-check.webp?v=d2acb825" width="884" height="630" alt="" loading="lazy"></button></div>
     </div>
     <div class="process__text reveal gt-sub"><h3>Rules for new images</h3><p>Left alone, AI makes everything glossy and slightly unreal, which is the wrong feeling for food. So all images follow the same written rules.</p></div>
     <div class="gt-rules reveal">
@@ -220,6 +245,6 @@
 <script src="case/more.js?v=16aaad65"></script>
 <script src="main.js?v=832caf89"></script>
 <script src="case/case.js?v=b40a9930"></script>
-<script src="case/grandtrade.js?v=9fec4dd7"></script>
+<script src="case/grandtrade.js?v=e2d73b10"></script>
 </body>
 </html>
