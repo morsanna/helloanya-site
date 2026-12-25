@@ -164,10 +164,18 @@
 p.screen__tag { margin: 0; padding: 7px 16px; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: 13px; line-height: 1.2; text-align: center; color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
 p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-primary); color: #fff; font-weight: 500; }
 .slide img[src*="/use-"] { filter: drop-shadow(0 2px 3px rgba(20, 24, 40, .05)) drop-shadow(0 9px 12px rgba(20, 24, 40, .085)); }
-.with-wheel { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-.mini-wheel { display: flex; align-items: center; gap: 20px; flex: none; margin: 0; }
-.mini-wheel .wheel { display: block; width: 112px; height: 112px; }
-.mini-wheel figcaption { font-size: 14px; line-height: 1.45; color: var(--text-primary); }
+.screens--pair { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.screens--pair figure:last-child { grid-column: span 2; }
+.screens--pair .screen { gap: 30px; padding: 34px 12px 32px; }
+.screens--pair .screen > img { width: 48%; }
+.screen__pair { display: flex; justify-content: center; gap: 64px; width: 100%; }
+.screen__pair img { width: calc((100% - 50px) * .24); } /* same phone size as in the narrow card */
+.harmony-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; padding: 32px 0; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
+.harmony-ba figure { display: flex; align-items: center; gap: 28px; margin: 0; padding: 0 40px; }
+.harmony-ba figure + figure { border-left: 1px solid #dedee3; }
+.harmony-ba .wheel { flex: none; width: 132px; height: 132px; }
+.harmony-ba figcaption { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.harmony-ba b { display: block; margin-bottom: 4px; font-weight: 600; color: var(--text-primary); }
 .screens-next { margin-top: 32px; }
 .screens--duo { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 .screens--duo figure, .screens--duo .screen { height: 100%; }
@@ -183,8 +191,14 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
   .screens--three { grid-template-columns: minmax(0, 1fr); }
   .screens--two .screen { gap: 16px; padding: 20px 12px; }
   .screens--two .screen img { width: 78%; }
-  .with-wheel { flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 32px; }
-  .with-wheel .process__text { margin-bottom: 0; }
+  .screens--pair { grid-template-columns: minmax(0, 1fr); }
+  .screens--pair figure:last-child { grid-column: auto; }
+  .screen__pair { gap: 16px; }
+  .screen__pair img { width: 46%; }
+  .harmony-ba { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
+  .harmony-ba figure { gap: 20px; padding: 24px 0; }
+  .harmony-ba figure + figure { border-left: 0; border-top: 1px solid #dedee3; }
+  .harmony-ba .wheel { width: 96px; height: 96px; }
   .screens--duo { grid-template-columns: minmax(0, 1fr); }
   .screens--two:has(.screen--web) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .screens--two .screen--web img { width: 100%; }
