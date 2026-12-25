@@ -3,8 +3,8 @@
 (() => {
   // One list for all case pages. A project without `href` shows "Coming soon"; add the link when its page is live.
   const projects = [
-    { title: 'Mycelium Wallet', sub: 'A non-custodial crypto wallet for people who juggle dozens of accounts', href: 'mycelium.html', logo: 'case/img/logo-mycelium.webp' },
     { title: 'Lodging Splits', sub: 'Splits a hotel bill by night and by type of cost', href: 'splits.html', logo: 'case/img/logo-center.webp' },
+    { title: 'Mycelium Wallet', sub: 'A non-custodial crypto wallet for people who juggle dozens of accounts', href: 'mycelium.html', logo: 'case/img/logo-mycelium.webp' },
     { title: 'Branding Initiative', sub: 'My own initiative to refresh the look of Center’s product', href: 'branding.html', logo: 'case/img/logo-center.webp' },
     { title: 'Next Gen Platform', sub: 'Corporate expense management system reimagined', logo: 'case/img/logo-center.webp' },
   ];
