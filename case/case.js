@@ -19,21 +19,20 @@
   }
 
   // 2. Before & after tabs with a gliding pill
-  const tabs = document.querySelector('.tabs');
-  if (tabs) {
+  document.querySelectorAll('.tabs').forEach((tabs) => {
     const ind = tabs.querySelector('.tabs__indicator');
     const btns = [...tabs.querySelectorAll('.tab')];
     const move = (b) => { ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; };
     const pick = (b) => {
       btns.forEach((x) => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-selected', x === b); });
-      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('is-active', p.id === b.dataset.panel));
+      btns.forEach((x) => document.getElementById(x.dataset.panel)?.classList.toggle('is-active', x === b));
       move(b);
     };
     btns.forEach((b) => b.addEventListener('click', () => pick(b)));
     const first = tabs.querySelector('.is-active');
     move(first); document.fonts?.ready.then(() => move(first));
     window.addEventListener('resize', () => move(tabs.querySelector('.is-active')));
-  }
+  });
 
   // 3. Impact numbers count up from zero when they scroll into view
   const nums = document.querySelectorAll('[data-count]');

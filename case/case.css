@@ -176,7 +176,13 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
 .harmony-ba .wheel { flex: none; width: 132px; height: 132px; }
 .harmony-ba figcaption { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
 .harmony-ba b { display: block; margin-bottom: 4px; font-weight: 600; color: var(--text-primary); }
-.screens-next { margin-top: 32px; }
+.switch { border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; overflow: hidden; }
+.switch .tabs { width: max-content; margin: 20px 0 0 20px; box-shadow: none; }
+.switch .panel { min-width: 0; }
+.switch__row { display: flex; justify-content: center; gap: 72px; padding: 32px 40px 36px; }
+.switch__row figure { flex: 0 1 200px; min-width: 0; margin: 0; }
+.switch__row img { display: block; width: 100%; height: auto; border-radius: 14% / 6.47%; box-shadow: 0 12px 32px rgba(20, 24, 40, .12), 0 2px 5px rgba(20, 24, 40, .05); }
+.switch__row figcaption { margin-top: 24px; font-size: 14px; line-height: 1.45; text-align: center; color: var(--text-secondary); }
 .screens--duo { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 .screens--duo figure, .screens--duo .screen { height: 100%; }
 .screens--duo .screen { justify-content: space-between; }
@@ -191,12 +197,18 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
 .plate-fig { display: flex; flex-direction: column; gap: 12px; }
 .plate-fig figcaption { font-size: 14px; color: var(--text-secondary); }
 
+@media (max-width: 900px) {
+  .switch__row { gap: 32px; padding: 28px 24px 32px; }
+}
 @media (max-width: 640px) {
   .screens--two { gap: 12px; }
   .screens--three { grid-template-columns: minmax(0, 1fr); }
   .screens--two .screen { gap: 16px; padding: 20px 12px; }
   .screens--two .screen img { width: 78%; }
   .tipped { overflow-x: auto; }
+  .switch .tabs { margin: 16px auto 0; }
+  .switch__row { justify-content: flex-start; gap: 20px; padding: 24px 20px 28px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 20px; }
+  .switch__row figure { flex: 0 0 190px; scroll-snap-align: start; }
   .tipped__in { width: 230%; }
   .tip { padding: 5px 9px; font-size: 11px; }
   .screens--pair { grid-template-columns: minmax(0, 1fr); }

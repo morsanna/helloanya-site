@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=9a26a2c4">
-<link rel="stylesheet" href="case/case.css?v=e393c546">
+<link rel="stylesheet" href="case/case.css?v=e1786061">
 <link rel="stylesheet" href="case/more.css?v=f0117dc9">
 </head>
 <body class="case-page case-branding">
@@ -180,16 +180,17 @@
       </div>
       <div class="reveal">
         <div class="process__text"><h3>Let the card carry the brand</h3><p>I tried several layouts for the top of the home screen: a row of cards you can swipe, small cards inside white boxes, a full-color header. In the final version the card itself does the job. It has the logo, a pattern made from the logo, and the balance as the largest text.</p></div>
-        <div class="screens screens--three">
-          <figure><div class="screen"><img src="case/img/branding/lay-peek.webp?v=bf656e15" width="1125" height="2436" alt="Layout with the next card visible at the edge" loading="lazy"><p class="screen__tag">Exploration</p></div><figcaption>The next card peeks in from the side.</figcaption></figure>
-          <figure><div class="screen"><img src="case/img/branding/lay-mini.webp?v=c73e98b8" width="1125" height="2436" alt="Layout with small card pictures inside white boxes" loading="lazy"><p class="screen__tag">Exploration</p></div><figcaption>A small card inside a white box.</figcaption></figure>
-          <figure><div class="screen"><img src="case/img/branding/lay-header.webp?v=90e31bd1" width="1125" height="2436" alt="Layout with a blue gradient header" loading="lazy"><p class="screen__tag">Exploration</p></div><figcaption>A full-color header behind the card.</figcaption></figure>
+        <div class="switch">
+          <div class="tabs" role="tablist" aria-label="Exploration and final design">
+            <span class="tabs__indicator" aria-hidden="true"></span>
+            <button type="button" class="tab is-active" role="tab" aria-selected="true" data-panel="card-exploration">Exploration</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-panel="card-final">Final design</button>
+          </div>
+          <div class="panels">
+            <div class="panel is-active" id="card-exploration"><div class="switch__row"><figure><img src="case/img/branding/lay-peek.webp?v=bf656e15" width="1125" height="2436" alt="Layout with the next card visible at the edge" loading="lazy"><figcaption>The next card peeks in from the side</figcaption></figure><figure><img src="case/img/branding/lay-mini.webp?v=c73e98b8" width="1125" height="2436" alt="Layout with small card pictures inside white boxes" loading="lazy"><figcaption>A small card inside a white box</figcaption></figure><figure><img src="case/img/branding/lay-header.webp?v=90e31bd1" width="1125" height="2436" alt="Layout with a blue gradient header" loading="lazy"><figcaption>A full-color header behind the card</figcaption></figure></div></div>
+            <div class="panel" id="card-final"><div class="switch__row"><figure><img src="case/img/branding/home.webp?v=9fedd158" width="1125" height="2436" alt="Final home screen with the dark blue card at the top" loading="lazy"><figcaption>Home: the card opens the screen</figcaption></figure><figure><img src="case/img/branding/cards.webp?v=6054d817" width="1125" height="2436" alt="Final Cards tab with dark blue and light blue cards" loading="lazy"><figcaption>Cards: one style for physical and virtual</figcaption></figure><figure><img src="case/img/branding/details.webp?v=53d2310f" width="1125" height="2436" alt="Final card details screen with a light blue card" loading="lazy"><figcaption>Card details: the same card on top</figcaption></figure></div></div>
+          </div>
         </div>
-        <div class="screens-next"><div class="screens screens--three">
-          <figure><div class="screen"><img src="case/img/branding/home.webp?v=9fedd158" width="1125" height="2436" alt="Final home screen with the dark blue card at the top" loading="lazy"><p class="screen__tag screen__tag--mine">Final design</p></div><figcaption>Home: the card opens the screen.</figcaption></figure>
-          <figure><div class="screen"><img src="case/img/branding/cards.webp?v=6054d817" width="1125" height="2436" alt="Final Cards tab with dark blue and light blue cards" loading="lazy"><p class="screen__tag screen__tag--mine">Final design</p></div><figcaption>Cards: physical and virtual cards share one style.</figcaption></figure>
-          <figure><div class="screen"><img src="case/img/branding/details.webp?v=53d2310f" width="1125" height="2436" alt="Final card details screen with a light blue card" loading="lazy"><p class="screen__tag screen__tag--mine">Final design</p></div><figcaption>Card details: the same card with its information below.</figcaption></figure>
-        </div></div>
       </div>
       <div class="reveal">
         <div class="process__text"><h3>Make settings feel designed</h3><p>Marketing’s feedback was that the settings page needed more color and looked like a wireframe. I also noticed that it didn’t help people quickly find what they needed, and both the UX and the UI felt outdated. I switched the icons to one style, put them on blue circles, and split one long list into groups: Account, Card and Help.</p></div>
@@ -246,6 +247,6 @@
 
 <script src="case/more.js?v=03335daa"></script>
 <script src="main.js?v=832caf89"></script>
-<script src="case/case.js?v=3c34d24b"></script>
+<script src="case/case.js?v=888104c0"></script>
 </body>
 </html>
