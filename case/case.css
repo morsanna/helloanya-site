@@ -5,7 +5,8 @@
 .case-hero .eyebrow { margin-top: 40px; }
 .case-title { margin-top: 12px; font-size: clamp(40px, 7vw, 64px); font-weight: 600; line-height: 1.1; letter-spacing: -0.022em; }
 .case-lead { margin-top: 20px; max-width: 760px; font-size: 18px; line-height: 1.5; color: var(--text-secondary); }
-.case-lead .hl { color: var(--accent); }
+.case-hero .case-lead { max-width: 698px; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+.case-hero .case-lead + .case-lead { margin-top: 16px; }
 .facts { margin-top: 36px; display: flex; gap: 72px; flex-wrap: wrap; }
 .facts dt { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 8px; }
 .facts dd { font-size: 16px; font-weight: 500; line-height: 1.45; }
