@@ -175,6 +175,7 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
 .switch__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 32px; }
 .process .switch__head .process__text { margin-bottom: 0; }
 .switch__head .tabs { flex: none; }
+.switch__head--tabs { justify-content: flex-end; margin: 32px 0 20px; }
 .switch .panel { min-width: 0; }
 .switch__row { display: flex; justify-content: center; gap: 128px; padding: 48px 40px 56px; }
 .switch__row figure { flex: 0 1 200px; min-width: 0; margin: 0; }
@@ -304,30 +305,11 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
   .ratio__c { padding-block: 8px !important; }
 }
 
-/* Note with pills: My impact, Problem and My decision */
-.note { max-width: 760px; margin-top: 24px; padding: 0 24px; border-radius: 16px; background: #f5f5f5; }
-.note__row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: start; padding: 22px 0; }
-.note__row + .note__row { border-top: 1px solid #e0e0e5; }
-.note__pill { justify-self: start; padding: 7px 12px; border-radius: 999px; background: #e3e3e8; color: #4d545b; font-size: 14px; line-height: 1; font-weight: 500; white-space: nowrap; }
+/* Pills: Problem, My impact, My decision */
+.note__pill { padding: 7px 12px; border-radius: 999px; background: #e3e3e8; color: #4d545b; font-size: 14px; line-height: 1; font-weight: 500; white-space: nowrap; }
 .note__pill--mine { background: var(--text-primary); color: #fff; }
-.note .note__row p { margin: 0; color: #5f666d; text-wrap: pretty; }
-.note .note__pill--mine + p { color: var(--text-primary); }
-@media (max-width: 640px) {
-  .note { padding: 0 20px; }
-  .note__row { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }
-}
-.note + p { margin-top: 24px; }
 
-/* Problem and My decision inside a key decision card */
-.decision__part { padding-top: 16px; }
-.decision__part + .decision__part { margin-top: 16px; border-top: 1px solid var(--border); }
-.decision__part .note__pill { display: inline-block; margin-bottom: 12px; }
-.decision__part .note__pill--mine + p { color: var(--text-primary); }
-@media (min-width: 821px) {
-  .decision--pair { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
-}
-
-/* Problem and My impact side by side at the top of a case */
+/* Problem on the left, My impact or My decision on the right */
 .brief { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 32px; padding: 28px 0; border-radius: 16px; background: #f5f5f5; }
 .brief__part { padding: 0 32px; }
 .brief__part + .brief__part { border-left: 1px solid #e0e0e5; }
@@ -339,3 +321,11 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
   .brief__part { padding: 20px 0; }
   .brief__part + .brief__part { border-left: 0; border-top: 1px solid #e0e0e5; }
 }
+.process__text + .brief, .process__text + .reveal > .brief { margin-top: 0; }
+.process__text.after-brief { margin-top: 24px; }
+
+/* Key decisions, each with its problem and decision */
+.choices { display: grid; gap: 48px; margin-top: 40px; }
+.choice h3 { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.choice .decision__num { flex: none; margin: 0; }
+.choice .brief { margin-top: 20px; }
