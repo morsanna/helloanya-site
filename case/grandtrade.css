@@ -24,11 +24,21 @@
 .gt-wall.is-on img { animation: gt-scroll 18s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
 @keyframes gt-scroll { 0%, 4% { transform: translateY(0); } 96%, 100% { transform: translateY(calc(-100% + var(--h))); } }
 
-.gt-rules { display: grid; grid-template-columns: 1fr 1fr; padding: 28px 0; border-radius: 16px; background: #f5f5f5; }
-.gt-rules > div { padding: 0 32px; }
-.gt-rules > div + div { border-left: 1px solid #e0e0e5; }
-.gt-rules .note__pill { display: inline-block; margin-bottom: 14px; }
-.gt-rules ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; line-height: 1.5; color: var(--text-secondary); }
+
+/* the download bar Chrome shows at the bottom of the window */
+.gt-dl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: center; height: max(54px, calc(82 * var(--u))); padding: 0 14px 0 6px; background: #fff; border-top: 1px solid #dadce0; font: 400 13px/1.3 Roboto, "Segoe UI", system-ui, sans-serif; letter-spacing: 0; color: #3c4043; transform: translateY(102%); transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+.gt-dl.is-open { transform: none; }
+.gt-dl__file { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; border-radius: 8px; border-right: 1px solid #dadce0; }
+.gt-dl__icon { position: relative; flex: none; display: grid; place-items: center; width: 34px; height: 34px; }
+.gt-dl__icon svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: #e3e5e8; stroke-width: 3; transition: opacity .3s ease; }
+.gt-dl .gt-dl__ring { stroke: #1a73e8; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.gt-dl b { padding: 2px 3px; border-radius: 3px; background: #ea4335; font-size: 8px; font-weight: 700; line-height: 1.2; color: #fff; transition: transform .3s cubic-bezier(.2, .9, .3, 1.6); }
+.gt-dl.is-ready .gt-dl__icon svg { opacity: 0; }
+.gt-dl.is-ready b { transform: scale(1.35); }
+.gt-dl__name { min-width: 150px; white-space: nowrap; }
+.gt-dl small { display: block; font-size: 12px; color: #5f6368; font-variant-numeric: tabular-nums; }
+.gt-dl__up, .gt-dl__close { flex: none; width: 18px; fill: none; stroke: #5f6368; stroke-width: 1.8; }
+.gt-dl__all { margin-left: auto; margin-right: 14px; padding: 6px 14px; border: 1px solid #dadce0; border-radius: 6px; color: #1a73e8; font-weight: 500; }
 
 /* banners in five palettes take turns */
 .gt-pal { margin-top: 24px; padding: 16px 40px 24px; border: 1px solid var(--border); border-radius: 16px; background: #f5f5f5; }
@@ -93,9 +103,14 @@
 .gt-ex__pic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 /* the way ChatGPT shows it: a field of breathing dots, then the picture appears from top to bottom behind a soft edge */
 .gt-ex__pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
-.gt-ex__status { position: absolute; left: 24px; top: 20px; font-size: 16px; line-height: 1.5; opacity: 0; color: transparent; background: linear-gradient(100deg, #8a8a90 38%, #d9d9de 50%, #8a8a90 62%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; animation: gt-shine 1.8s linear infinite; transition: opacity .3s ease; }
+.gt-ex__status { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 16px; border-radius: 999px; background: rgba(255, 255, 255, .92); box-shadow: 0 10px 32px rgba(20, 24, 40, .10), 0 0 0 1px rgba(20, 24, 40, .05); font-size: 16px; line-height: 1.5; white-space: nowrap; opacity: 0; transform: translate(-50%, -50%) scale(.94); transition: opacity .35s ease, transform .5s cubic-bezier(.2, .9, .3, 1.2); }
+.gt-ex__status i { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(118, 85, 255, 0), #7655ff); -webkit-mask: radial-gradient(circle, transparent 6.5px, #000 7px); mask: radial-gradient(circle, transparent 6.5px, #000 7px); animation: gt-turn .9s linear infinite; }
+.gt-ex .gt-ex__status b { font-weight: 500; color: transparent; background: linear-gradient(100deg, #3c3c46 38%, #b9b9c4 50%, #3c3c46 62%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; animation: gt-shine 1.8s linear infinite; }
+@keyframes gt-turn { to { transform: rotate(1turn); } }
 .gt-art.is-live .gt-ex__pic img { opacity: 0; }
-.gt-ex.is-making canvas, .gt-ex.is-making .gt-ex__status { opacity: 1; }
+.gt-ex.is-making canvas { opacity: 1; }
+.gt-ex.is-making .gt-ex__status { opacity: 1; transform: translate(-50%, -50%); }
+.gt-ex.is-done .gt-ex__status { opacity: 0; transform: translate(-50%, -50%) scale(.94); }
 .gt-art.is-live .gt-ex.is-done .gt-ex__pic img { opacity: 1; z-index: 1; -webkit-mask: linear-gradient(#000 0 60%, transparent 100%) 0 0 / 100% 250% no-repeat; mask: linear-gradient(#000 0 60%, transparent 100%) 0 0 / 100% 250% no-repeat; animation: gt-develop 2.6s cubic-bezier(.45, .05, .3, 1) both; }
 @keyframes gt-develop { from { -webkit-mask-position: 0 170%; mask-position: 0 170%; filter: blur(22px) saturate(.7); } 70% { filter: blur(5px); } to { -webkit-mask-position: 0 0; mask-position: 0 0; filter: none; } }
 .gt-art__nav { display: flex; gap: 12px; margin-top: 16px; }
@@ -144,9 +159,6 @@
   .gt-wall figcaption { margin-bottom: 8px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
   .gt-wall__win { --h: 360px; border-radius: 4px 4px 0 0; }
   .gt-wall--cats figure:nth-child(n + 4) { display: none; }
-  .gt-rules { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
-  .gt-rules > div { padding: 20px 0; }
-  .gt-rules > div + div { border-left: 0; border-top: 1px solid #e0e0e5; }
   .gt-pal { padding: 12px 16px 16px; }
   .gt-pal__list { margin-top: 16px; gap: 2px; }
   .gt-pal__list li { padding: 8px 2px; font-size: 0; }
@@ -164,6 +176,7 @@
   .gt-search__set > :nth-child(5) { --c: 0 !important; --r: 2 !important; } .gt-search__set > :nth-child(6) { --c: 1 !important; --r: 2 !important; }
   .gt-search .gt-search__set--none img { top: calc(560 * var(--u)); width: calc(700 * var(--u)); margin-left: calc(-350 * var(--u)); }
   .gt-phone { aspect-ratio: 1; }
+  .gt-dl__all { display: none; } .gt-dl__close { margin-left: auto; }
   .gt-art { padding: 12px; border-radius: 16px; }
   .gt-ex { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 12px; align-content: start; }
   .gt-ex__text, .gt-ex__prompt { padding: 16px; }

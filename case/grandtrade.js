@@ -58,22 +58,23 @@
       if (canvas.height !== Math.round(h * scale)) canvas.height = Math.round(h * scale);
       pen.setTransform(scale, 0, 0, scale, 0, 0);
       pen.clearRect(0, 0, w, h);
+      pen.fillStyle = '#9d9db0';
       const spots = [spot(now / 1000, 0), spot(now / 1000, 1)];
-      const reach = Math.max(w, h) * 0.34;
-      const gap = 15;
-      for (let y = 72; y < h - 14; y += gap) {
-        for (let x = 27; x < w - 20; x += gap) {
+      const reach = Math.max(w, h) * 0.4;
+      const gap = 16;
+      for (let y = ((h - 16) % gap) / 2 + 8; y < h - 7; y += gap) {
+        for (let x = ((w - 16) % gap) / 2 + 8; x < w - 7; x += gap) {
           const light = Math.min(1, spots.reduce((sum, s) => sum + s.power * Math.exp(-2.6 * ((x - s.x * w) ** 2 + (y - s.y * h) ** 2) / reach ** 2), 0));
-          pen.globalAlpha = 0.16 + light * 0.62;
+          pen.globalAlpha = 0.3 + light * 0.6;
           pen.beginPath();
-          pen.arc(x, y, 1.1 + light * 2.5, 0, 7);
+          pen.arc(x, y, 0.9 + light * 1.1, 0, 7);
           pen.fill();
         }
       }
       frame = requestAnimationFrame(draw);
     };
     return {
-      start() { cancelAnimationFrame(frame); pen.fillStyle = '#6e6e78'; frame = requestAnimationFrame(draw); },
+      start() { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); },
       stop() { cancelAnimationFrame(frame); },
     };
   };
@@ -95,7 +96,7 @@
       examples.forEach((example) => example.classList.remove('is-making', 'is-done'));
       if (!onScreen || still) return;
       const example = examples[i];
-      const status = example.querySelector('.gt-ex__status');
+      const status = example.querySelector('.gt-ex__status b');
       const typed = 500 + Number(example.style.getPropertyValue('--n')) * 45;
       const later = (ms, step) => timers.push(setTimeout(step, ms));
       later(typed, () => { status.textContent = 'Creating image'; example.classList.add('is-making'); fields[i].start(); });
@@ -129,6 +130,15 @@
     const caret = $('.gt-search__caret');
     const sets = [...search.querySelectorAll('.gt-search__set')];
     const words = [...search.querySelectorAll('.gt-search__typed')];
+    // Chrome's download bar: slides up, fills the ring around the file, then says it is ready
+    const bar = $('.gt-dl');
+    const ring = $('.gt-dl__ring');
+    const size = 2.4;
+    const loaded = (share) => {
+      ring.style.strokeDashoffset = 100 - share * 100;
+      bar.querySelector('small').textContent = share < 1 ? `${(size * share).toFixed(1)}/${size} MB` : 'Open file';
+      bar.classList.toggle('is-ready', share >= 1);
+    };
     const showSet = (name) => {
       sets.forEach((set) => set.classList.toggle('is-on', set.dataset.set === name));
       search.classList.toggle('is-found', name === 'found');
@@ -143,6 +153,7 @@
       typeTo(null, 0);
       search.classList.remove('is-focus');
       search.querySelectorAll('.is-hot').forEach((el) => el.classList.remove('is-hot'));
+      bar.classList.remove('is-open');
       showSet(still ? 'found' : 'all');
     };
     reset();
@@ -181,8 +192,13 @@
             await moveTo(card, 0.84, 0.84);
             card.classList.add('is-hot');
             await click();
-            await wait(900);
+            loaded(0);
+            bar.classList.add('is-open');
+            await wait(300);
+            for (let i = 1; i <= 24; i += 1) { loaded(i / 24); await wait(45); }
+            await wait(1300);
             card.classList.remove('is-hot');
+            bar.classList.remove('is-open');
             await moveTo($('.gt-search__x'));
             await click();
             typeTo(null, 0);
