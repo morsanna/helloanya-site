@@ -110,6 +110,30 @@
     });
   });
 
+  // 3e. Work: big cards or a list of rows. The choice is kept while the tab is open,
+  // so coming back from a case study shows the same view
+  const projects = document.getElementById('projects');
+  if (projects) {
+    const buttons = [...document.querySelectorAll('.views [data-view]')];
+    const show = (view) => {
+      projects.classList.toggle('is-list', view === 'list');
+      buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
+    };
+    let saved = null;
+    try { saved = sessionStorage.getItem('work-view'); } catch (e) { /* storage is blocked */ }
+    if (saved === 'list') show('list');
+    [...projects.children].forEach((card, i) => {
+      card.style.viewTransitionName = 'project-' + i;
+      card.style.viewTransitionClass = 'card';
+    });
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      const run = () => { projects.classList.add('is-set'); show(b.dataset.view); };
+      if (reduce || !document.startViewTransition) run(); else document.startViewTransition(run);
+      try { sessionStorage.setItem('work-view', b.dataset.view); } catch (e) { /* storage is blocked */ }
+    }));
+  }
+
   // 4. Header gets a frosted background after scrolling
   const header = document.querySelector('.header');
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
