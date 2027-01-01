@@ -1,0 +1,16 @@
+/* Cover of Expenses on autopilot: the fields tick themselves, nobody types */
+.auto { position: absolute; left: 50%; top: 53%; width: 62cqw; transform: translate(-50%, -50%); display: grid; gap: 2.2cqw; margin: 0; padding: 0; list-style: none; transition: opacity .25s; }
+.is-h .auto { opacity: 0; }
+.auto li { --n: 0s; display: flex; align-items: center; justify-content: space-between; padding: 2.4cqw 2.4cqw 2.4cqw 5cqw; border-radius: 99px; background: #fff; color: #18181b; font-size: 5cqw; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
+.auto li:nth-child(2) { --n: .45s; } .auto li:nth-child(3) { --n: .9s; } .auto li:nth-child(4) { --n: 1.35s; } .auto li:nth-child(5) { --n: 2s; }
+.auto i { position: relative; display: block; width: 8.4cqw; height: 8.4cqw; border-radius: 50%; background: #e4e4e7; overflow: hidden; }
+.auto i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2b2b30; }
+.auto li:last-child i::before { background: #7655ff; }
+.auto svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 12; }
+@media (prefers-reduced-motion: no-preference) {
+  .auto i::before { animation: auto-dot 6s var(--n) cubic-bezier(.22,1,.36,1) infinite both; }
+  .auto svg { animation: auto-tick 6s var(--n) cubic-bezier(.22,1,.36,1) infinite both; }
+}
+@keyframes auto-dot { 0%, 6% { transform: scale(0); } 13%, 62% { transform: none; } 68%, 100% { transform: scale(0); } }
+@keyframes auto-tick { 0%, 9% { stroke-dashoffset: 12; } 17%, 62% { stroke-dashoffset: 0; } 68%, 100% { stroke-dashoffset: 12; } }
+@media (max-width: 640px) { .auto { left: 45%; top: 56%; width: 58cqw; gap: 1.8cqw; } .auto li { padding-block: 2cqw; } }
