@@ -39,7 +39,7 @@
   const scene = (i) => {
     if (i === 2) run2(700, 3000, place);
     else if (i === 3) run2(1500, 3000, (x) => place(1 + x));
-    else if (i === 4) run2(500, 1400, (x) => { sum.textContent = '$' + (4.55 * x).toFixed(2); });
+    else if (i === 4) run2(500, 1400, (x) => { sum.textContent = '$' + (4.56 * x).toFixed(2); });
   };
 
   const show = (i) => {
