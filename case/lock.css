@@ -1,0 +1,63 @@
+/* A case study behind a password: card on the home page, its cover, the sheet on phones and the password page */
+.lk { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.lk rect { fill: currentColor; stroke: none; }
+.cta__btn--lock { color: #fff; display: grid; place-items: center; }
+.cta__btn--lock .lk { width: 14px; height: 14px; }
+
+/* cover */
+.card--lock .card__title { text-wrap: balance; }
+.card--lock .card__visual { container-type: inline-size; }
+.lock-dots { position: absolute; inset: 0; }
+.lock-dots canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lock-seg { position: absolute; left: 50%; bottom: 6cqw; transform: translateX(-50%); display: flex; padding: 1cqw; border-radius: 9cqw; background: #fff; box-shadow: 0 1px 2px rgba(50,35,110,.06), 0 4px 14px rgba(50,35,110,.07); font-size: 3.2cqw; line-height: 1.3; white-space: nowrap; transition: opacity .25s; }
+.lock-seg b { padding: 1.5cqw 2.8cqw; border-radius: 9cqw; font-weight: 500; color: #5d5d66; transition: background .4s, color .4s; }
+.lock-seg b.on { background: #eeeaff; color: #5a3be0; }
+.lock-pill { position: absolute; z-index: 2; left: 20px; top: 20px; display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px 9px 12px; border-radius: 99px; background: #fff; color: #14171a; font-size: 14px; font-weight: 500; line-height: 1.3; box-shadow: 0 1px 2px rgba(50,35,110,.06), 0 4px 14px rgba(50,35,110,.07); transition: opacity .25s, transform .4s var(--ease-out); }
+.is-h .lock-seg { opacity: 0; }
+.is-h .lock-pill { opacity: 0; transform: translateY(6px); }
+
+/* password field */
+.lock-pane { position: absolute; z-index: 3; left: 50%; top: 50%; width: min(348px, calc(100% - 40px)); padding: 28px 24px 24px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1px #ebe7fb; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: default; opacity: 0; visibility: hidden; transform: translate(-50%, calc(-50% + 16px)); transition: opacity .25s, transform .5s var(--ease-out), visibility 0s .3s; }
+.is-h .lock-pane { opacity: 1; visibility: visible; transform: translate(-50%, -50%); transition: opacity .25s .05s, transform .5s var(--ease-out) .05s, visibility 0s; }
+.lock-title { font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -.015em; }
+.lock-form { width: 100%; margin-top: 16px; text-align: left; }
+.lock-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lock-field { display: flex; gap: 6px; padding: 4px; border: 1px solid var(--border); border-radius: 99px; background: #fcfcfc; transition: border-color .2s; }
+.lock-field:focus-within { border-color: var(--accent); }
+.lock-field input { flex: 1; min-width: 0; padding: 8px 8px 8px 18px; border: 0; outline: 0; font: inherit; font-size: 16px; color: #14171a; background: none; }
+.lock-field input::placeholder { color: #71787f; }
+.lock-field button { flex: none; padding: 10px 20px; border: 0; border-radius: 99px; background: var(--text-primary); color: #fff; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.45; cursor: pointer; transition: transform .2s var(--ease-out), background .15s; }
+.lock-field button:hover { background: #2b3036; }
+.lock-field button:active { transform: scale(.97); }
+.lock-msg { min-height: 20px; margin-top: 6px; font-size: 14px; line-height: 20px; text-align: center; color: #5d5d66; }
+.is-bad .lock-msg { color: #b3261e; }
+.is-bad .lock-field { border-color: #b3261e; animation: lock-shake .35s; }
+@keyframes lock-shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.lock-ask { margin-top: 4px; font-size: 15px; line-height: 1.4; color: #666b72; }
+.lock-ask a { color: #6a48f5; font-weight: 500; }
+
+/* phones: the field slides up from the bottom */
+.lock-sheet { width: 100%; max-width: none; margin: auto 0 0; padding: 28px 22px max(30px, env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: #fff; color: inherit; text-align: center; }
+.lock-sheet[open] { animation: lock-up .45s var(--ease-out); }
+.lock-sheet::backdrop { background: rgba(20,18,30,.42); }
+@keyframes lock-up { from { transform: translateY(100%); } }
+
+/* password page */
+.lock-page { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 72vh; max-width: 440px; margin: 0 auto; padding: 120px 0 64px; text-align: center; transition: opacity .2s; }
+.is-opening .lock-page { opacity: 0; }
+.lock-icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #14171a; color: #fff; }
+.lock-icon .lk { width: 32px; height: 32px; }
+.lock-page h1 { margin-top: 26px; font-size: 36px; font-weight: 600; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+.lock-page__text { margin-top: 12px; color: #666b72; line-height: 1.6; text-wrap: pretty; }
+.lock-page .lock-form { max-width: 360px; margin-top: 26px; }
+
+@media (max-width: 760px) {
+  .lock-pane { top: 57%; width: calc(100% - 68px); padding: 18px 14px 12px; }
+  .lock-pane .lock-title { font-size: 16px; }
+  .lock-pane input { padding-left: 12px; }
+  .lock-pane button { padding: 10px 13px; }
+  .lock-pill { left: 10px; top: 10px; gap: 5px; padding: 6px 11px 6px 9px; font-size: 12px; }
+  .lock-pill .lk { width: 13px; height: 13px; }
+  .lock-page h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .lock-pane, .lock-seg, .lock-pill, .lock-form *, .lock-sheet { transition: none !important; animation: none !important; } }
