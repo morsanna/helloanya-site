@@ -169,7 +169,7 @@
           cursor.style.transform = `translate(${to.left - box.left + to.width * x}px, ${to.top - box.top + to.height * y}px)`;
           await wait(480);
         };
-        const click = async () => { cursor.classList.add('is-down'); await wait(110); cursor.classList.remove('is-down'); };
+        const click = async () => { cursor.classList.add('is-down'); await wait(200); cursor.classList.remove('is-down'); };
         const type = async (word) => {
           const letters = Number(word.dataset.n);
           for (let i = 1; i <= letters; i += 1) { typeTo(word, i / letters); await wait(60); }
