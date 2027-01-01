@@ -1,0 +1,10 @@
+/* Cover of the mileage case: settings on the web and the route screen on a phone.
+   The web is pinned to the top and the phone to the bottom, and --u keeps the web in step with the height,
+   so both are always cut at a calm place and no line touches the edge of the cover */
+.mlc { position: absolute; inset: 0; container-type: size; transition: transform .6s var(--ease-out); }
+.card:hover .mlc { transform: scale(1.02); }
+.mlc__web { --u: max(1cqw, .862cqh); position: absolute; left: 6cqw; top: calc(9 * var(--u)); right: 0; bottom: 0; padding: calc(2.6 * var(--u)) 0 0 1.6cqw; border-radius: 2.6cqw 0 0 0; background: #fff; box-shadow: 0 1.4cqw 5cqw rgba(45, 30, 110, .1); overflow: hidden; }
+.mlc__web img { display: block; width: calc(148 * var(--u)); max-width: none; height: auto; }
+.mlc__phone { position: absolute; right: 4cqw; bottom: 0; width: 48cqw; aspect-ratio: 1000 / 1670; overflow: hidden; }
+.mlc__phone img { display: block; width: 100%; height: auto; }
+@container (min-aspect-ratio: 1) { .mlc__phone { right: 6cqw; width: 43cqw; } }
