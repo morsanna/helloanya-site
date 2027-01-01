@@ -124,7 +124,7 @@
     if (saved === 'list') show('list');
     [...projects.children].forEach((card, i) => {
       card.style.viewTransitionName = 'project-' + i;
-      card.style.viewTransitionClass = 'card';
+      if (card.matches('.card')) card.style.viewTransitionClass = 'card';
     });
     buttons.forEach((b) => b.addEventListener('click', () => {
       if (b.getAttribute('aria-pressed') === 'true') return;
