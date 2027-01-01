@@ -3,12 +3,12 @@
 (() => {
   // One list for all case pages. A project without `href` shows "Coming soon"; add the link when its page is live.
   const projects = [
+    { title: 'Mileage Reimbursement Redesign', sub: 'The app counts the miles and the amount for work trips', href: 'mileage.html', logo: 'case/img/logo-center.webp' },
     { title: 'Lodging Splits', sub: 'Splits a hotel bill by night and by type of cost', href: 'splits.html', logo: 'case/img/logo-center.webp' },
     { title: 'Mycelium Wallet', sub: 'A non-custodial crypto wallet for people who juggle dozens of accounts', href: 'mycelium.html', logo: 'case/img/logo-mycelium.webp' },
-    { title: 'Branding Initiative', sub: 'My own initiative to refresh the look of Center’s product', href: 'branding.html', logo: 'case/img/logo-center.webp' },
-    { title: 'Mileage Reimbursement Redesign', sub: 'The app counts the miles and the amount for work trips', href: 'mileage.html', logo: 'case/img/logo-center.webp' },
     { title: 'Advanced Expense Filters', sub: 'Filters, funds and a spend dashboard for finance teams', href: 'expense-filters.html', logo: 'case/img/logo-center.webp' },
     { title: 'Expense Automation', sub: 'Fewer steps for employees, from payment to approval', href: 'expense-automation.html', logo: 'case/img/logo-center.webp' },
+    { title: 'Branding Initiative', sub: 'My own initiative to refresh the look of Center’s product', href: 'branding.html', logo: 'case/img/logo-center.webp' },
   ];
   const section = document.getElementById('more');
   if (!section) return;
