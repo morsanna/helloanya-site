@@ -329,6 +329,7 @@ p.screen__tag--mine { background: var(--text-primary); border-color: var(--text-
 .choice h3 { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; line-height: 1.4; }
 .choice .decision__num { flex: none; margin: 0; }
 .choice .brief { margin-top: 20px; }
+.choices__screens { margin-top: 48px; }
 
 /* Center and American Express: a pill above the title and a card that closes the Outcome */
 .case-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 36px; }

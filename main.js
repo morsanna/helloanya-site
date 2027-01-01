@@ -141,6 +141,18 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   // 5. Nav: a pill that glides to the hovered / active item
+  // phone: About and Resume stay in the header, because the full menu is hidden there (.nav--phone in styles.css)
+  const about = document.querySelector('.nav a[href$="#about"]'), cv = document.querySelector('.footer a[href*=".pdf"]');
+  if (about && cv) {
+    const short = document.createElement('nav');
+    short.className = 'nav--phone';
+    short.setAttribute('aria-label', 'Main');
+    const link = (from, text, name) => { const a = from.cloneNode(); a.className = name; a.textContent = text; short.append(a); };
+    link(about, 'About', 'nav--phone__link');
+    link(cv, 'Resume', 'nav--phone__cv');
+    document.querySelector('.header__row').append(short);
+  }
+
   const nav = document.querySelector('.nav');
   const indicator = nav.querySelector('.nav__indicator');
   const items = [...nav.querySelectorAll('.nav__item')];
