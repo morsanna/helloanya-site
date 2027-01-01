@@ -399,6 +399,11 @@ main, footer, header { position: relative; z-index: 1; }
 }
 
 /* longer email address: keep the pill inside narrow phone screens */
+@media (max-width: 360px) {
+  .workbar { gap: 8px; }
+  .workbar .group { gap: 6px; font-size: 13px; }
+  .views button { width: 36px; }
+}
 @media (max-width: 400px) {
   .email { max-width: 100%; }
   .email__link { padding: 12px 10px 12px 16px; letter-spacing: -0.01em; }
