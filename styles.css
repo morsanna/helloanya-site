@@ -66,6 +66,13 @@ main, footer, header { position: relative; z-index: 1; }
   transition: transform .45s var(--ease-out), width .45s var(--ease-out), background-color .15s;
 }
 
+/* phone: two links right in the header */
+.nav--phone { display: none; align-items: center; gap: 4px; font-size: 14px; line-height: 1.45; }
+.nav--phone a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+.nav--phone__link { color: var(--text-secondary); }
+.nav--phone .nav--phone__cv { position: relative; z-index: 0; padding: 0 16px; }
+.nav--phone__cv::before { content: ""; position: absolute; inset: 4px 0; z-index: -1; background: var(--bg-page); border: 1px solid var(--border); border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, .05); }
+
 /* ---------- Hero ---------- */
 .hero { padding: 60px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
 .pill {
@@ -302,6 +309,8 @@ main, footer, header { position: relative; z-index: 1; }
 }
 @media (max-width: 640px) {
   .nav { display: none; }
+  .nav--phone { display: flex; }
+  #about { scroll-margin-top: 24px; }
   .hero { padding: 40px 0; gap: 28px; }
   .hero__lead { font-size: 16px; }
   .hero__lead br { display: none; }
