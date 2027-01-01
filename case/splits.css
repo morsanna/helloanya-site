@@ -9,9 +9,12 @@
 .move { transition: transform .5s var(--ease-out), opacity .35s ease; }
 .is-hidden { opacity: 0; }
 .cursor { left: 0; top: 0; width: 84px; height: 84px; z-index: 20; pointer-events: none; transition: opacity .3s ease; }
-.cursor svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: scale .12s ease; transform-origin: 0 0; filter: drop-shadow(0 4px 5px rgba(0, 10, 40, .28)); }
+.cursor svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; filter: drop-shadow(0 4px 5px rgba(0, 10, 40, .28)); }
 .cursor[data-shape="arrow"] .c-arrow, .cursor[data-shape="hand"] .c-hand, .cursor[data-shape="text"] .c-text { opacity: 1; }
-.cursor.is-down svg { scale: .84; }
+/* a click: a soft circle around the tip of the cursor, the cursor itself stays still */
+.cursor .c-tap { position: absolute; left: 4px; top: 4px; width: 132px; height: 132px; margin: -66px 0 0 -66px; box-sizing: border-box; border: 3px solid #9a82ff; border-radius: 50%; background: rgba(118, 85, 255, .28); opacity: 0; transform: scale(1.25); transition: opacity .35s .05s, transform .4s cubic-bezier(.22, 1, .36, 1); }
+.cursor[data-shape="hand"] .c-tap { left: 25px; top: 8px; }
+.cursor.is-down .c-tap { opacity: 1; transform: scale(.8); transition: opacity .1s, transform .16s cubic-bezier(.22, 1, .36, 1); }
 .press { border-radius: 8px; background: #fff; opacity: 0; transition: opacity .16s ease; }
 .press.is-hover { opacity: .12; }
 .press.is-down { opacity: .28; }

@@ -62,7 +62,7 @@
     return { cam, look: (v) => { view = { x: 0, y: 0, zoom: 1, ...v }; draw(); } };
   };
 
-  const CURSOR = `
+  const CURSOR = `<i class="c-tap"></i>
     <svg class="c-arrow" viewBox="0 0 24 24"><path d="M1 1v17.2l4.5-4.1 2.8 6.5 3.1-1.3-2.8-6.4h6.2z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
     <svg class="c-hand" viewBox="8 2 24 24"><path d="M13.6 12.9V5.2a1.7 1.7 0 0 1 3.4 0v5.3l.1-.9a1.6 1.6 0 0 1 3.2.2v.9a1.6 1.6 0 0 1 3.1.4v.8a1.5 1.5 0 0 1 2.9.5v4.4c0 4.2-2.3 6.7-6.2 6.7-3.300 0-4.700-1.200-6.200-3.800l-3.200-5.400c-.9-1.600 1.200-2.900 2.400-1.600z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
     <svg class="c-text" viewBox="4 4 24 24"><path d="M1 -4c2 0 3 .6 3 2v12c0 1.400-1 2-3 2M7 -4c-2 0-3 .6-3 2M7 12c-2 0-3-.6-3-2M2.500 4.500h3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M1 -4c2 0 3 .6 3 2v12c0 1.400-1 2-3 2M7 -4c-2 0-3 .6-3 2M7 12c-2 0-3-.6-3-2M2.500 4.500h3" fill="none" stroke="#111" stroke-width="1.300" stroke-linecap="round"/></svg>`;
@@ -89,7 +89,7 @@
       target?.classList.add('is-hover');
       await this.clock.wait(170);
       this.el.classList.add('is-down'); target?.classList.add('is-down');
-      await this.clock.wait(110);
+      await this.clock.wait(200);
       this.el.classList.remove('is-down'); target?.classList.remove('is-down');
     }
   }
