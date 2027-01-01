@@ -102,14 +102,15 @@
   });
 
   // ---- the cover: 252 dots, one per expense, line up into an answer to each filter
-  const PAL = ['#7655ff', '#957cf6', '#b7a3ff'], RING = ['#2c1577', '#b39fff', '#6a47f0', '#dacfff', '#8f74ff'];
+  // accent, default, quiet dots and the highlighted month; then the parts of the ring, dark next to light
+  const PAL = ['#1d1f24', '#b9bcc4', '#c6c8cf', '#6b6e77'], RING = ['#6b6e77', '#d2d4da', '#90939c', '#4a4d56', '#bcbfc7', '#1d1f24'];
   const live = [];
   const steps=(el,holds,on,last=holds.length-1)=>{let i=calm?last:0,t=0;const set=()=>{el.dataset.s=i;on&&on(i)};set();live.push({el,tick:dt=>{if(el.closest('.card--lock.is-h'))return;t+=dt;if(t>holds[i]){t=0;i=(i+1)%holds.length;set()}}})};
   $$('.lock-dots').forEach((el) => {const cv=el.querySelector('canvas'),c=cv.getContext('2d'),seg=$$('.lock-seg b',el),N=252;let W=0,H=0;
     let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
-    const share=[.25,.22,.2,.18,.15];
+    const share=[.23,.2,.18,.16,.14,.09];
     const P=[...Array(N)].map((_,i)=>({i,x:0,y:0,r:0,c:0,o:1,vx:0,vy:0,hot:false,d:rnd()}));const hot=new Set();while(hot.size<9)hot.add(Math.floor(rnd()*N));[...hot].forEach(i=>P[i].hot=true);
-    const mon=[26,45,58,52,40,31];let m=[];{let k=0;mon.forEach((n,a)=>{for(let j=0;j<n;j++)m[k++]=[a,j]})}
+    const mon=[28,44,56,52,40,32];let m=[];{let k=0;mon.forEach((n,a)=>{for(let j=0;j<n;j++)m[k++]=[a,j]})}
     const order=P.map((_,i)=>i).sort((a,b)=>P[a].d-P[b].d),rank=[];order.forEach((i,k)=>rank[i]=k);
     const ring=[];{const rs=[.205,.24,.275,.31],tot=rs.reduce((a,b)=>a+b);let k=0;const tmp=[];rs.forEach((q,a)=>{const n=a===3?N-k:Math.round(N*q/tot);for(let j=0;j<n;j++)tmp.push([q,(j+.5*(a%2))/n]);k+=n});tmp.sort((a,b)=>a[1]-b[1]);tmp.forEach(v=>ring.push(v))}
     const cat=f=>{let a=0;for(let k=0;k<share.length;k++){a+=share[k];if(f<a)return k}return share.length-1};
@@ -121,10 +122,10 @@
     if(card&&pane)new MutationObserver(()=>{const o=card.classList.contains('is-h');if(o===open)return;open=o;if(o)part();since=0;if(calm){P.forEach(p=>{const a=aim(p,k);p.x=a[0];p.y=a[1];p.r=a[2];p.col=[...C[a[3]]]});draw(0)}}).observe(card,{attributes:true,attributeFilter:['class']});
     const arc=[];{const by={};ring.forEach(([q,f],i)=>(by[q+'|'+cat(f)]??=[]).push([f,i]));for(const g in by){const c=+g.split('|')[1],s0=share.slice(0,c).reduce((a,b)=>a+b,0),l=by[g].sort((a,b)=>a[0]-b[0]);l.forEach(([,i],j)=>{arc[i]=s0+.011+(share[c]-.022)*(l.length>1?j/(l.length-1):.5)})}}
     const aim=(p,k)=>{if(open){const g=gate[p.i],was=look(p,k);return[g[0],g[1],g[2],was[3],1]}return look(p,k)};
-    const look=(p,k)=>{const u=W,cx=W/2,cy=H/2-u*.03;if(k<2){const q=18,g=u*.047,x=cx+(p.i%q-(q-1)/2)*g,y=cy+(Math.floor(p.i/q)-6.5)*g;return k===0?[x,y,u*.0125,[1,2,0][Math.floor(p.d*3)],1]:[x,y,p.hot?u*.021:u*.006,p.hot?0:2,1]}
-      if(k===2){const[a,j]=m[rank[p.i]],g=u*.0262;return[cx+(a-2.5)*u*.136+(j%4-1.5)*g,cy+u*.235-Math.floor(j/4)*g*1.13,u*.0108,a===2?0:2,1]}
-      const[q,f]=ring[rank[p.i]],an=arc[rank[p.i]]*6.2832-1.5708;return[cx+Math.cos(an)*q*u,cy+Math.sin(an)*q*u,u*.0118,cat(f)+6,1]};
-    const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let C;const paint=()=>{C=[...PAL,...PAL,...RING].map(hex)};paint();P.forEach(p=>p.col=[...C[1]]);
+    const look=(p,k)=>{const u=W,cx=W/2,cy=H/2-u*.03;if(k<2){const q=18,g=u*.047,x=cx+(p.i%q-(q-1)/2)*g,y=cy+(Math.floor(p.i/q)-6.5)*g;return k===0?[x,y,u*.0125,p.hot?0:4+Math.floor(p.d*5),1]:[x,y,p.hot?u*.021:u*.006,p.hot?0:2,1]}
+      if(k===2){const[a,j]=m[rank[p.i]],g=u*.0262;return[cx+(a-2.5)*u*.136+(j%4-1.5)*g,cy+u*.235-Math.floor(j/4)*g*1.13,u*.0108,a===2?3:2,1]}
+      const[q,f]=ring[rank[p.i]],an=arc[rank[p.i]]*6.2832-1.5708;return[cx+Math.cos(an)*q*u,cy+Math.sin(an)*q*u,u*.0118,cat(f)+4,1]};
+    const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let C;const paint=()=>{C=[...PAL,...RING].map(hex)};paint();P.forEach(p=>p.col=[...C[1]]);
     let k=0,since=9,mx=-999,my=-999;const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;const was=W;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);if(open)part();if(!was||calm)P.forEach(p=>{const a=aim(p,k);p.x=a[0];p.y=a[1];p.r=a[2];p.col=[...C[a[3]]]});draw(0)};
     const draw=dt=>{c.clearRect(0,0,W,H);since+=dt;const e=1-Math.pow(.0025,dt);for(const p of P){const[x,y,r,q]=aim(p,k);if(since>p.d*(open?.1:.45)&&!calm){let tx=x,ty=y;if(!open){const dx=x-mx,dy=y-my,l=Math.hypot(dx,dy),R=W*.13;if(l<R&&l>.1){const f=(R-l)/R*W*.05;tx+=dx/l*f;ty+=dy/l*f}}p.x+=(tx-p.x)*e;p.y+=(ty-p.y)*e;p.r+=(r-p.r)*e;for(let i=0;i<3;i++)p.col[i]+=(C[q][i]-p.col[i])*e}
       c.fillStyle=`rgb(${p.col.map(Math.round)})`;c.beginPath();c.arc(p.x,p.y,Math.max(.1,p.r),0,6.2832);c.fill()}};
